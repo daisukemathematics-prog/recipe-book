@@ -1,0 +1,3360 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FEFDFC">
+<!-- ホーム画面に追加したとき：アプリ名・全画面表示・アイコン -->
+<meta name="application-name" content="レシピ帳">
+<meta name="apple-mobile-web-app-title" content="レシピ帳">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<title>わたしのレシピ帳</title>
+<style>
+/* =========================================================
+   デザインの基本値（色・角丸など）
+   ========================================================= */
+:root {
+  --bg: #FFFFFF;
+  --header-bg: #FEFDFC;
+  --line: #E2DDD7;
+  --seg-bg: #F0EAE3;
+  --ph-a: #F1EEEB;
+  --ph-b: #ECE7E1;
+  --text: #1F1916;
+  --sub: #6E6A68;
+  --primary: #2F241E;
+  --primary-hover: #46372E;
+  --dish: #B1582B;
+  --sweets: #AD5078;
+  --caution: #C62828;
+  --caution-bg: #FDF0EF;
+  --caution-line: #F3CDC9;
+  --star: #C98A16;
+  --radius-photo: 12px;
+  --maxw: 1080px;
+  --gutter: 20px;
+  --font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Meiryo", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.vh {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+svg.icon { width: 1em; height: 1em; flex: none; }
+
+.wrap {
+  max-width: calc(var(--maxw) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
+}
+.wrap.narrow { --maxw: 760px; }
+
+/* ---------- 共通ボタン ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 0 20px;
+  border-radius: 999px; border: 1px solid transparent;
+  background: transparent;
+  font-size: 14px; font-weight: 700; letter-spacing: .02em;
+  white-space: nowrap;
+  transition: background-color .15s, box-shadow .15s, border-color .15s;
+}
+.btn:disabled { opacity: .55; cursor: default; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+.btn-ghost { background: #fff; border-color: var(--line); color: var(--text); }
+.btn-ghost:hover:not(:disabled) { background: var(--header-bg); border-color: #CFC7BF; }
+.btn-ghost.danger { color: var(--caution); }
+.btn-danger { background: var(--caution); color: #fff; }
+.btn-danger:hover { background: #A82020; }
+.btn-text { padding: 0 12px; }
+.btn-text:hover { background: var(--seg-bg); }
+.btn .icon { font-size: 16px; }
+.btn-sm { padding: 0 16px; font-size: 13px; }
+
+.icon-btn {
+  position: relative;
+  width: 44px; height: 44px; flex: none;
+  display: grid; place-items: center;
+  border: 0; border-radius: 999px; background: transparent;
+  color: var(--sub); font-size: 18px;
+}
+.icon-btn:hover:not(:disabled) { background: var(--seg-bg); color: var(--text); }
+.icon-btn.del:hover:not(:disabled) { color: var(--caution); background: var(--caution-bg); }
+.icon-btn:disabled { opacity: .28; cursor: default; }
+
+/* =========================================================
+   ヘッダー（一覧）
+   ========================================================= */
+.app-header {
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--line);
+}
+.app-header .wrap {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  padding-top: 22px;
+  padding-bottom: 20px;
+}
+.brand {
+  margin: 0;
+  display: flex; align-items: baseline; gap: 8px;
+  font-size: 22px; font-weight: 700; letter-spacing: .05em; line-height: 1.3;
+}
+.brand-count { font-size: 12px; font-weight: 500; color: var(--sub); letter-spacing: 0; }
+.header-action { justify-self: start; }
+
+.search { position: relative; }
+.search .icon-search {
+  position: absolute; left: 18px; top: 50%; transform: translateY(-50%);
+  font-size: 15px; color: var(--sub); pointer-events: none;
+}
+.search input {
+  width: 100%; height: 46px;
+  padding: 0 46px 0 42px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: #fff;
+  font-size: 16px; /* 16px未満だとiPhoneで入力時に画面が拡大されるため */
+  -webkit-appearance: none; appearance: none;
+}
+.search input::placeholder { color: #9A9592; font-size: 14px; }
+.search input::-webkit-search-cancel-button { display: none; }
+.search input:focus { outline: none; border-color: #BDB4AB; box-shadow: 0 0 0 3px rgba(47,36,30,.08); }
+.search-clear {
+  position: absolute; right: 1px; top: 50%; transform: translateY(-50%);
+  width: 44px; height: 44px; border: 0; background: transparent; border-radius: 999px;
+  display: grid; place-items: center; color: var(--sub); font-size: 16px;
+}
+
+/* =========================================================
+   一覧：セグメント・タグ・カード
+   ========================================================= */
+.list-main { padding-top: 22px; padding-bottom: 72px; }
+
+.segment {
+  display: inline-flex; gap: 2px;
+  padding: 4px;
+  background: var(--seg-bg);
+  border-radius: 999px;
+  max-width: 100%;
+}
+.seg-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  min-height: 40px; padding: 0 16px;
+  border: 0; background: transparent; border-radius: 999px;
+  font-size: 14px; font-weight: 700; white-space: nowrap;
+  position: relative; cursor: pointer;
+  transition: background-color .15s, box-shadow .15s;
+}
+.seg-btn::after { content: ""; position: absolute; inset: -4px 0; } /* 押せる範囲を44px以上に */
+.seg-btn .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text); }
+.seg-btn[data-cat="dish"] .dot { background: var(--dish); }
+.seg-btn[data-cat="sweets"] .dot { background: var(--sweets); }
+.seg-btn .count { font-size: 11px; font-weight: 500; color: var(--sub); }
+.seg-btn[aria-pressed="true"],
+.seg-btn:has(input:checked) { background: #fff; box-shadow: 0 1px 3px rgba(47,36,30,.14); }
+.seg-btn:has(input:focus-visible) { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+.chips {
+  display: flex; flex-wrap: wrap; gap: 10px 8px;
+  margin: 18px 0 0; padding: 0; list-style: none;
+}
+.chip {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 4px;
+  min-height: 34px; padding: 0 13px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: #fff;
+  font-size: 12.5px; letter-spacing: .02em;
+  transition: background-color .15s, border-color .15s;
+}
+.chip::after { content: ""; position: absolute; inset: -5px -2px; } /* 押せる範囲を44pxに */
+.chip:hover { border-color: #CFC7BF; }
+.chip .check { display: none; font-size: 12px; }
+.chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+.chip[aria-pressed="true"] .check { display: inline; }
+
+.result-bar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px;
+  margin-top: 16px; font-size: 13px; color: var(--sub);
+}
+.link-btn {
+  min-height: 44px; padding: 0 4px;
+  border: 0; background: none;
+  font-size: 13px; color: var(--text); text-decoration: underline; text-underline-offset: 3px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  margin-top: 22px;
+}
+.card { display: block; border-radius: var(--radius-photo); }
+.card:focus-visible { outline-offset: 4px; }
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-photo);
+  overflow: hidden;
+  background: repeating-linear-gradient(-45deg, var(--ph-a) 0 12px, var(--ph-b) 12px 24px);
+}
+.photo img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  opacity: 0; transition: opacity .25s;
+}
+.photo img.loaded { opacity: 1; }
+.ph-label {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  font-size: 11px; color: #8E8884; letter-spacing: .05em;
+}
+.badge {
+  position: absolute; top: 10px; left: 10px; z-index: 1;
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: #fff; font-size: 11px; font-weight: 700; line-height: 1.5;
+  background: var(--dish);
+}
+.badge.sweets { background: var(--sweets); }
+.card .photo { transition: transform .2s; }
+@media (hover: hover) {
+  .card:hover .photo { transform: translateY(-2px); }
+}
+.card-body { padding: 10px 2px 0; }
+.card-title { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.45; letter-spacing: .02em; }
+.card-meta { margin: 4px 0 0; font-size: 12px; color: var(--sub); }
+.card-tags { margin: 3px 0 0; font-size: 12px; color: var(--dish); word-break: keep-all; overflow-wrap: anywhere; }
+.card-tags.sweets { color: var(--sweets); }
+.card-tags span { margin-right: 6px; }
+
+.empty {
+  margin-top: 28px;
+  padding: 48px 20px;
+  border: 1px dashed var(--line); border-radius: 16px;
+  background: var(--header-bg);
+  text-align: center;
+}
+.empty-emoji { font-size: 34px; line-height: 1; }
+.empty h2 { margin: 14px 0 6px; font-size: 16px; }
+.empty p { margin: 0 0 18px; font-size: 13px; color: var(--sub); }
+
+/* =========================================================
+   サブ画面共通：上部バー
+   ========================================================= */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(254, 253, 252, .95);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-in {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  min-height: 60px;
+}
+.topbar-title {
+  margin: 0; flex: 1; min-width: 0;
+  font-size: 15px; font-weight: 700; text-align: center;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.back-btn { margin-left: -12px; }
+
+.message-page { padding-top: 48px; padding-bottom: 72px; text-align: center; }
+.message-page h1 { font-size: 18px; margin: 12px 0 6px; }
+.message-page p { color: var(--sub); font-size: 14px; margin: 0 0 20px; }
+
+/* =========================================================
+   詳細画面
+   ========================================================= */
+.detail { --accent: var(--dish); padding-top: 20px; padding-bottom: 88px; }
+.detail.sweets { --accent: var(--sweets); }
+.detail-hero { display: grid; gap: 20px; }
+.hero-photo { border-radius: 16px; }
+.hero-photo .ph-label { font-size: 13px; }
+.cat-pill {
+  display: inline-flex; align-items: center;
+  padding: 3px 12px; border-radius: 999px;
+  background: var(--accent); color: #fff;
+  font-size: 12px; font-weight: 700;
+}
+.detail-title { margin: 10px 0 0; font-size: 24px; line-height: 1.4; letter-spacing: .03em; overflow-wrap: anywhere; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 12px 0 0; }
+.facts div { display: flex; align-items: baseline; gap: 6px; }
+.facts dt { font-size: 12px; color: var(--sub); }
+.facts dd { margin: 0; font-size: 15px; font-weight: 700; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 10px 8px; margin-top: 16px; }
+.tag-link { color: var(--accent); }
+.detail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+
+.detail-body { display: grid; gap: 36px; margin-top: 36px; }
+.sec-title {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px;
+  margin: 0 0 14px; font-size: 18px; font-weight: 700; letter-spacing: .04em;
+}
+.sec-title small { font-size: 13px; font-weight: 500; color: var(--sub); letter-spacing: 0; }
+.panel { padding: 18px 18px 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--header-bg); }
+
+.ing-list { list-style: none; margin: 0; padding: 0; }
+.ing-group {
+  display: flex; align-items: center; gap: 10px;
+  margin: 16px 0 2px; font-size: 13px; font-weight: 700; color: var(--accent);
+}
+.ing-group::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.ing {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%; min-height: 48px; padding: 8px 2px;
+  border: 0; border-bottom: 1px dashed var(--line); background: none;
+  text-align: left; font-size: 15px; line-height: 1.5;
+}
+.ing-list li:last-child .ing { border-bottom: 0; }
+.ing-check {
+  width: 22px; height: 22px; flex: none;
+  display: grid; place-items: center;
+  border: 1.5px solid #CFC7BF; border-radius: 50%;
+  background: #fff; color: #fff; font-size: 13px;
+}
+.ing-check .icon { visibility: hidden; }
+.ing-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ing-amount { color: var(--sub); text-align: right; overflow-wrap: anywhere; max-width: 50%; }
+.ing[aria-pressed="true"] .ing-check { background: var(--accent); border-color: var(--accent); }
+.ing[aria-pressed="true"] .ing-check .icon { visibility: visible; }
+.ing[aria-pressed="true"] .ing-name,
+.ing[aria-pressed="true"] .ing-amount { color: #A9A29C; text-decoration: line-through; }
+.hint { margin: 10px 0 0; font-size: 12px; color: var(--sub); }
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.step {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px;
+  padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: #fff;
+}
+.step-num {
+  width: 40px; height: 40px; flex: none;
+  display: grid; place-items: center;
+  border-radius: 50%; background: var(--accent); color: #fff;
+  font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.step-text { margin: 6px 0 0; font-size: 16px; line-height: 1.85; white-space: pre-wrap; overflow-wrap: anywhere; }
+.caution {
+  display: flex; align-items: flex-start; gap: 8px;
+  margin-top: 10px; padding: 10px 12px;
+  border: 1px solid var(--caution-line); border-radius: 10px;
+  background: var(--caution-bg); color: var(--caution);
+  font-size: 14.5px; font-weight: 600; line-height: 1.7;
+}
+.caution .icon { font-size: 18px; margin-top: 2px; }
+.caution p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.step-photo { margin-top: 12px; max-width: 420px; }
+.memo { margin: 0; font-size: 15px; line-height: 1.85; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dates { margin: 32px 0 0; font-size: 12px; color: var(--sub); }
+
+/* =========================================================
+   作成・編集画面
+   ========================================================= */
+.editor { --accent: var(--dish); padding-top: 8px; padding-bottom: 96px; }
+.editor.sweets { --accent: var(--sweets); }
+.ed-section { padding: 24px 0; border-bottom: 1px solid var(--line); }
+.ed-section:last-of-type { border-bottom: 0; }
+.ed-section .sec-title { margin-bottom: 6px; }
+.sec-hint { margin: 0 0 14px; font-size: 12.5px; color: var(--sub); }
+.field + .field { margin-top: 20px; }
+.label { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 700; }
+.req { padding: 1px 8px; border-radius: 999px; background: var(--primary); color: #fff; font-size: 11px; }
+.opt { font-size: 12px; font-weight: 500; color: var(--sub); }
+.input {
+  width: 100%; min-height: 48px; padding: 10px 14px;
+  border: 1px solid var(--line); border-radius: 12px;
+  background: #fff; font-size: 16px; line-height: 1.6;
+  -webkit-appearance: none; appearance: none;
+}
+.input::placeholder { color: #AAA39D; }
+.input:focus { outline: none; border-color: #BDB4AB; box-shadow: 0 0 0 3px rgba(47,36,30,.08); }
+.input[aria-invalid="true"] { border-color: var(--caution); box-shadow: 0 0 0 3px rgba(198,40,40,.12); }
+textarea.input { display: block; min-height: 84px; resize: vertical; overflow: hidden; }
+.field-error { display: flex; align-items: center; gap: 6px; margin: 8px 0 0; color: var(--caution); font-size: 13px; font-weight: 700; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field-hint { margin: 6px 0 0; font-size: 12px; color: var(--sub); }
+
+/* 写真欄 */
+.cover-slot { max-width: 480px; }
+.slot-empty {
+  width: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  border: 1.5px dashed #D3CAC1; cursor: pointer;
+  color: var(--text); font-size: 14px; font-weight: 700;
+}
+.slot-empty .icon { font-size: 28px; color: var(--sub); }
+.slot-empty small { font-size: 12px; font-weight: 500; color: var(--sub); }
+.slot-empty:hover { border-color: #B9AFA5; }
+.slot-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.step-slot { max-width: 260px; }
+.processing {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  background: rgba(254, 253, 252, .85); font-size: 13px; font-weight: 700;
+}
+.spinner {
+  width: 24px; height: 24px;
+  border: 2.5px solid #DDD5CD; border-top-color: var(--primary); border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* タグ入力 */
+.tag-edit-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.tag-edit-chips:empty { display: none; }
+.chip-edit {
+  display: inline-flex; align-items: center;
+  min-height: 36px; padding-left: 13px;
+  border: 1px solid var(--line); border-radius: 999px; background: #fff;
+  font-size: 13px; color: var(--accent); font-weight: 600;
+}
+.chip-edit .icon-btn { width: 36px; height: 36px; font-size: 13px; }
+.chip-edit .icon-btn::after { content: ""; position: absolute; inset: -4px; }
+.tag-input-row { display: flex; gap: 8px; }
+.tag-input-row .input { flex: 1; min-width: 0; }
+.suggest { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 8px; margin-top: 12px; }
+.suggest:empty { display: none; }
+.suggest-label { font-size: 12px; color: var(--sub); margin-right: 2px; }
+
+/* 材料の行 */
+.ing-rows, .step-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ing-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 104px 88px;
+  grid-template-areas: "name name del" "amount group move";
+  gap: 8px; align-items: center;
+  padding: 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--header-bg);
+}
+.ing-row .f-name { grid-area: name; }
+.ing-row .f-amount { grid-area: amount; }
+.ing-row .f-group { grid-area: group; padding-left: 10px; padding-right: 10px; }
+.ing-row .move-tools { grid-area: move; display: flex; }
+.ing-row .del-tool { grid-area: del; justify-self: end; }
+.add-btn { width: 100%; margin-top: 12px; border-style: dashed; }
+
+/* 手順の行 */
+.step-edit {
+  display: grid; gap: 10px;
+  padding: 14px 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: #fff;
+}
+.step-edit-head { display: flex; align-items: center; gap: 6px; }
+.step-edit-head .step-num { width: 32px; height: 32px; font-size: 15px; margin-right: 4px; }
+.step-edit-head .grow { flex: 1; font-size: 14px; font-weight: 700; }
+.caution-label { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--caution); }
+.caution-label .opt { font-weight: 500; }
+textarea.caution-input { min-height: 56px; color: var(--caution); font-weight: 600; background: #FFFBFA; border-color: var(--caution-line); }
+textarea.caution-input::placeholder { font-weight: 400; color: #D19C97; }
+
+.editor-footer { display: flex; gap: 10px; justify-content: flex-end; padding-top: 8px; }
+
+/* =========================================================
+   確認ダイアログ・お知らせ
+   ========================================================= */
+dialog.dlg {
+  width: calc(100vw - 32px); max-width: 420px;
+  padding: 0; border: 0; border-radius: 20px;
+  background: #fff; color: var(--text);
+  box-shadow: 0 20px 60px rgba(31,25,22,.28);
+}
+dialog.dlg::backdrop { background: rgba(31,25,22,.42); }
+.dlg-body { padding: 24px 22px 18px; }
+.dlg-body h2 { margin: 0 0 8px; font-size: 17px; line-height: 1.5; }
+.dlg-body p { margin: 0; font-size: 14px; color: var(--sub); line-height: 1.7; overflow-wrap: anywhere; }
+.dlg-actions { display: flex; gap: 10px; justify-content: flex-end; padding: 0 22px 22px; }
+.dlg-body p { white-space: pre-line; }
+.dlg-actions.stack { flex-direction: column; align-items: stretch; }
+.dlg-actions.stack .btn { white-space: normal; min-height: 48px; }
+
+/* ---------- 一覧ヘッダー：作成ボタン＋設定 ---------- */
+.header-actions { display: flex; align-items: center; gap: 8px; justify-self: start; }
+.gear { color: var(--text); border: 1px solid var(--line); background: #fff; }
+.gear:hover { background: var(--header-bg) !important; }
+
+/* ---------- バックアップのおすすめ（控えめな帯） ---------- */
+.backup-banner {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px;
+  margin-bottom: 18px; padding: 10px 8px 10px 16px;
+  border: 1px solid var(--line); border-radius: 14px; background: var(--header-bg);
+  font-size: 13px; color: var(--sub);
+}
+.backup-banner p { flex: 1 1 220px; margin: 0; line-height: 1.6; }
+.backup-banner strong { color: var(--text); }
+.backup-banner .banner-actions { display: flex; align-items: center; gap: 4px; }
+
+/* ---------- 設定画面 ---------- */
+.settings { padding-top: 20px; padding-bottom: 88px; display: grid; gap: 16px; }
+.set-card { padding: 20px 18px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.set-card .sec-title { margin-bottom: 8px; }
+.set-note { margin: 0 0 14px; font-size: 13.5px; color: var(--sub); line-height: 1.75; }
+.set-rows { margin: 0 0 16px; display: grid; gap: 2px; }
+.set-rows div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.set-rows div:last-child { border-bottom: 0; }
+.set-rows dt { font-size: 13.5px; color: var(--sub); }
+.set-rows dd { margin: 0; font-size: 14px; font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+.set-card .detail-actions { margin-top: 0; }
+.meter { height: 8px; margin: 4px 0 14px; border-radius: 999px; background: var(--seg-bg); overflow: hidden; }
+.meter span { display: block; height: 100%; min-width: 2px; background: var(--dish); border-radius: 999px; }
+.ok-text { color: #2E7D4F; }
+.info-box {
+  margin: 0 0 14px; padding: 12px 14px; border-radius: 12px;
+  background: #F6F1EA; font-size: 13px; line-height: 1.7; color: var(--text);
+}
+
+.toast-area {
+  position: fixed; left: 0; right: 0; bottom: max(20px, env(safe-area-inset-bottom));
+  display: grid; justify-items: center; gap: 8px;
+  padding: 0 16px; pointer-events: none; z-index: 50;
+}
+.toast {
+  max-width: 480px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: var(--primary); color: #fff;
+  font-size: 14px; line-height: 1.5;
+  box-shadow: 0 6px 20px rgba(31,25,22,.2);
+  animation: toast-in .2s ease-out;
+}
+.toast.error { background: var(--caution); }
+.toast { display: flex; align-items: center; gap: 14px; }
+.toast.has-action { pointer-events: auto; padding-right: 8px; }
+.toast-action {
+  position: relative; flex: none;
+  min-height: 36px; padding: 0 14px;
+  border: 1px solid rgba(255,255,255,.55); border-radius: 999px; background: transparent;
+  color: #fff; font-size: 13px; font-weight: 700;
+}
+.toast-action::after { content: ""; position: absolute; inset: -4px; }
+.toast-action:hover { background: rgba(255,255,255,.14); }
+/* タイマー表示や調理モードの下部ボタンと重ならないよう、その上に出す */
+body.has-timers .toast-area { bottom: calc(max(16px, env(safe-area-inset-bottom)) + var(--dock-h, 0px) + 10px); }
+body.cooking .toast-area { bottom: calc(92px + env(safe-area-inset-bottom) + var(--dock-h, 0px) + 10px); }
+
+/* =========================================================
+   一覧：ツールバー（カテゴリ・お気に入り・並び順）
+   ========================================================= */
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 10px; }
+.fav-filter {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding: 0 16px;
+  border: 1px solid var(--line); border-radius: 999px; background: #fff;
+  font-size: 13.5px; font-weight: 700;
+}
+.fav-filter .icon { color: var(--star); font-size: 16px; }
+.fav-filter .count { font-size: 11px; font-weight: 500; color: var(--sub); }
+.fav-filter:hover { border-color: #CFC7BF; }
+.fav-filter[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+.fav-filter[aria-pressed="true"] .icon { color: #F2C46B; }
+.fav-filter[aria-pressed="true"] .count { color: #D9D0C8; }
+.sort-wrap { position: relative; display: inline-flex; align-items: center; margin-left: auto; }
+.sort-select {
+  min-height: 44px; padding: 0 38px 0 16px;
+  border: 1px solid var(--line); border-radius: 999px; background: #fff;
+  font-size: 16px; font-weight: 600; cursor: pointer;
+  -webkit-appearance: none; appearance: none;
+}
+.sort-select:focus { outline: none; border-color: #BDB4AB; box-shadow: 0 0 0 3px rgba(47,36,30,.08); }
+.sort-wrap .icon { position: absolute; right: 14px; font-size: 14px; color: var(--sub); pointer-events: none; }
+.fav-mark {
+  position: absolute; top: 8px; right: 8px; z-index: 1;
+  width: 28px; height: 28px; display: grid; place-items: center;
+  border-radius: 50%; background: rgba(255,255,255,.94); color: var(--star);
+  font-size: 15px; box-shadow: 0 1px 3px rgba(0,0,0,.12);
+}
+
+/* 詳細：お気に入り・作った！ */
+.btn-fav .icon { color: var(--star); }
+.btn-fav[aria-pressed="true"] { background: #FFF7E6; border-color: #EBCB8B; }
+.btn-cooked .icon { color: var(--accent); }
+.cook-stats { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 14px 0 0; font-size: 13px; color: var(--sub); }
+.cook-stats strong { color: var(--text); font-size: 14px; }
+.secondary-actions { margin-top: 10px; }
+
+/* 編集：下書きの表示 */
+.topbar-h { margin: 0; font-size: 15px; font-weight: 700; }
+.draft-status { margin: 0; font-size: 11px; font-weight: 400; color: var(--sub); min-height: 0; }
+.draft-status:empty { display: none; }
+
+/* =========================================================
+   調理モード
+   ========================================================= */
+body.cooking { background: var(--header-bg); }
+.cook { --accent: var(--dish); min-height: 100vh; min-height: 100dvh; }
+.cook.sweets { --accent: var(--sweets); }
+.cook-top {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 8px;
+  padding: max(8px, env(safe-area-inset-top)) 12px 8px;
+  background: rgba(254,253,252,.97); border-bottom: 1px solid var(--line);
+}
+.cook-close { color: var(--text); font-size: 22px; }
+.cook-title { flex: 1; min-width: 0; margin: 0; font-size: 14px; font-weight: 700; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cook-progress { height: 4px; background: var(--seg-bg); }
+.cook-progress span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s; }
+.cook-main { padding-top: 28px; padding-bottom: calc(120px + var(--dock-h, 0px)); outline: none; }
+.cook-step-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.cook-step-head .step-num { width: 56px; height: 56px; font-size: 28px; }
+.cook-of { font-size: 14px; font-weight: 700; color: var(--sub); }
+.cook-text { margin: 0; font-size: clamp(21px, 1.2vw + 16px, 30px); line-height: 1.75; font-weight: 500; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cook .caution { margin-top: 18px; padding: 14px 16px; border-width: 1.5px; border-radius: 14px; font-size: clamp(17px, .6vw + 14px, 21px); }
+.cook .caution .icon { font-size: 22px; margin-top: 4px; }
+.timer-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.btn-timer { min-height: 52px; padding: 0 22px; border: 1.5px solid var(--accent); background: #fff; color: var(--accent); font-size: 16px; }
+.btn-timer:hover { background: var(--header-bg); }
+.cook-photo { margin-top: 22px; max-width: 560px; }
+.cook-finish { padding-top: 32px; text-align: center; }
+.cook-finish .big-emoji { font-size: 56px; line-height: 1; }
+.cook-finish h2 { margin: 16px 0 6px; font-size: 24px; }
+.cook-finish p { margin: 0; color: var(--sub); }
+.cook-finish .detail-actions { justify-content: center; }
+.cook-nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  padding: 12px max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: rgba(254,253,252,.97); border-top: 1px solid var(--line);
+}
+.cook-nav-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 760px; margin: 0 auto; }
+.cook-nav .btn { flex: 1; max-width: 300px; min-height: 56px; font-size: 17px; }
+.cook-count { min-width: 56px; text-align: center; font-size: 14px; font-weight: 700; color: var(--sub); font-variant-numeric: tabular-nums; }
+
+/* 下から出てくる材料シート */
+dialog.sheet {
+  width: 100%; max-width: 640px; max-height: 82vh;
+  margin: auto auto 0; padding: 0; border: 0; border-radius: 20px 20px 0 0;
+  background: #fff; color: var(--text);
+  box-shadow: 0 -10px 40px rgba(31,25,22,.2);
+}
+dialog.sheet[open] { animation: sheet-up .22s ease-out; }
+dialog.sheet::backdrop { background: rgba(31,25,22,.4); }
+@keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } }
+.sheet-head {
+  position: sticky; top: 0; z-index: 1;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 10px 10px 20px; background: #fff; border-bottom: 1px solid var(--line);
+}
+.sheet-head .sec-title { margin: 0; }
+.sheet-body { padding: 6px 20px max(20px, env(safe-area-inset-bottom)); }
+
+/* タイマー（画面の端に常に表示） */
+.timer-dock {
+  position: fixed; z-index: 40;
+  right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom));
+  width: min(300px, calc(100vw - 32px));
+  display: flex; flex-direction: column; gap: 8px;
+}
+body.cooking .timer-dock { bottom: calc(92px + env(safe-area-inset-bottom)); }
+.timer {
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 6px 6px 14px; border-radius: 16px;
+  background: var(--primary); color: #fff;
+  box-shadow: 0 8px 24px rgba(31,25,22,.25);
+}
+.timer > .icon { font-size: 20px; }
+.timer-info { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+.timer-label { font-size: 12px; color: #D9D0C8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.timer-time { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.timer .icon-btn { color: #fff; }
+.timer .icon-btn:hover { background: rgba(255,255,255,.16); color: #fff; }
+.timer.done { background: var(--caution); animation: pulse 1s ease-in-out infinite; }
+.timer.done .timer-label { color: #FFE1DD; }
+.stop-btn { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #fff; color: var(--caution); font-size: 14px; font-weight: 700; }
+@keyframes pulse { 50% { transform: scale(1.03); } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } }
+.fatal {
+  margin: 16px 0 0; padding: 14px 16px;
+  border-radius: 12px; background: var(--caution-bg); color: var(--caution);
+  font-size: 14px;
+}
+
+/* =========================================================
+   画面幅ごとの調整
+   ========================================================= */
+@media (max-width: 599px) {
+  .timer-dock { left: 12px; right: 12px; width: auto; }
+  .dlg-actions .btn { flex: 1; padding: 0 12px; }
+  .editor-footer .btn { flex: 1; }
+  .step { padding: 16px 14px; gap: 12px; }
+  .step-num { width: 36px; height: 36px; font-size: 17px; }
+}
+/* タブレット以上：タイトル左・ボタン右・その下に検索欄 */
+@media (min-width: 600px) {
+  :root { --gutter: 28px; }
+  .app-header .wrap { grid-template-columns: 1fr auto; align-items: center; gap: 12px 16px; padding-top: 26px; }
+  .header-actions { justify-self: end; }
+  .search { grid-column: 1 / -1; }
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 32px 24px; }
+  .ing-row {
+    grid-template-columns: minmax(0, 1fr) 150px 104px 88px 44px;
+    grid-template-areas: "name amount group move del";
+  }
+  .detail-title { font-size: 26px; }
+}
+@media (min-width: 860px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}
+/* PC：4列・詳細は2段組 */
+@media (min-width: 1024px) {
+  :root { --gutter: 32px; }
+  .grid { grid-template-columns: repeat(4, 1fr); gap: 40px 28px; }
+  .detail { padding-top: 32px; }
+  .detail-hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 44px; align-items: center; }
+  .detail-title { font-size: 28px; }
+  .detail-body { grid-template-columns: 340px minmax(0, 1fr); gap: 48px; align-items: start; margin-top: 48px; }
+  .ingredients-col { position: sticky; top: 84px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- アイコン -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M15.5 15.5 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.9" fill="none"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.9" fill="none"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"/><circle cx="12" cy="13.2" r="3.4" stroke="currentColor" stroke-width="1.8" fill="none"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L12 16.8l-5.4 2.9 1.2-5.9-4.4-4.1 6-.7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-star-fill" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L12 16.8l-5.4 2.9 1.2-5.9-4.4-4.1 6-.7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="currentColor"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5" stroke="currentColor" stroke-width="1.9" fill="none"/><path d="M12 9.5v4.2l2.6 1.6M9.5 2.8h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="4.5" cy="6.5" r="1.3" fill="currentColor"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor"/><circle cx="4.5" cy="17.5" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.9" fill="none"/><path d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="12" r="6.6" stroke="currentColor" stroke-width="1.9" fill="none"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 14v5h14v-5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 14v5h14v-5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.2 22 20.5H2z" fill="currentColor"/><path d="M12 9.5v5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.25" fill="#fff"/></symbol>
+</svg>
+
+<!-- ===== 一覧画面 ===== -->
+<div id="view-list">
+  <header class="app-header">
+    <div class="wrap">
+      <h1 class="brand">わたしのレシピ帳 <span class="brand-count" id="total-count"></span></h1>
+      <div class="header-actions">
+        <a class="btn btn-primary" href="#/new">
+          <svg class="icon"><use href="#i-plus"/></svg>レシピを作成
+        </a>
+        <a class="icon-btn gear" href="#/settings" aria-label="設定・バックアップ" title="設定・バックアップ">
+          <svg class="icon"><use href="#i-gear"/></svg>
+        </a>
+      </div>
+      <div class="search" role="search">
+        <svg class="icon icon-search" aria-hidden="true"><use href="#i-search"/></svg>
+        <label for="search-input" class="vh">レシピを検索</label>
+        <input id="search-input" type="search" placeholder="料理名・タグ・材料で検索" autocomplete="off" enterkeyhint="search">
+        <button type="button" class="search-clear" id="search-clear" aria-label="検索ワードを消す" hidden>
+          <svg class="icon"><use href="#i-x"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap list-main">
+    <div id="fatal-slot"></div>
+    <div id="backup-banner"></div>
+    <div class="toolbar">
+      <div class="segment" role="group" aria-label="カテゴリ" id="segment"></div>
+      <button type="button" class="fav-filter" id="fav-filter" aria-pressed="false"></button>
+      <label class="sort-wrap">
+        <span class="vh">並び順</span>
+        <select id="sort-select" class="sort-select">
+          <option value="created">新しい順</option>
+          <option value="updated">更新順</option>
+          <option value="name">名前順</option>
+          <option value="cooked">よく作る順</option>
+        </select>
+        <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+      </label>
+    </div>
+    <ul class="chips" id="chips" aria-label="タグで絞り込み"></ul>
+    <div class="result-bar" id="result-bar" aria-live="polite" hidden></div>
+    <div class="grid" id="grid"></div>
+    <div id="empty-slot"></div>
+  </main>
+</div>
+
+<!-- ===== 詳細・作成・編集 ===== -->
+<div id="view-page" hidden></div>
+
+<!-- 写真選択（作成・編集画面で共用） -->
+<input type="file" id="photo-input" accept="image/*" hidden>
+<!-- バックアップの読み込み -->
+<input type="file" id="backup-input" accept="application/json,.json" hidden>
+
+<dialog class="dlg" id="dialog"></dialog>
+<div class="timer-dock" id="timer-dock" aria-label="動いているタイマー" hidden></div>
+<div class="toast-area" id="toast-area" aria-live="assertive"></div>
+
+<script>
+'use strict';
+
+/* =========================================================
+   設定値
+   ========================================================= */
+const APP_VERSION = '1.0.0';
+const SCHEMA_VERSION = 2;          // 保存データの形式の版。形式を変えたら上げて MIGRATIONS に移行処理を書く（2：よみがなを追加）
+const BACKUP_FORMAT = 'my-recipe-book-backup';
+const BACKUP_NUDGE_DAYS = 30;      // 最後の書き出しからこの日数たったら、バックアップをすすめる
+const BACKUP_NUDGE_ADDED = 5;      // 書き出し後にこの品数増えたら、バックアップをすすめる
+const DB_NAME = 'my-recipe-book';
+const DB_VERSION = 2;              // IndexedDBの「入れ物の構造」の版（2：下書き用の入れ物を追加）
+const SORT_KEY = 'my-recipe-book:sort';
+const SORTS = ['created', 'updated', 'name', 'cooked'];
+const DECODE_FAIL_MSG = 'この形式の写真は読み込めませんでした。JPEGに変換するか、スマホから直接選んでください。';
+const PHOTO_MAX = 1600;            // 保存する写真の長辺(px)
+const PHOTO_QUALITY = 0.8;
+const THUMB_MAX = 640;             // 一覧用サムネイルの長辺(px)
+const THUMB_QUALITY = 0.75;
+const CATEGORIES = {
+  dish:   { label: '料理' },
+  sweets: { label: 'お菓子' },
+};
+
+/* =========================================================
+   ちょっとした道具
+   ========================================================= */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const icon = (name, cls = '') => `<svg class="icon ${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function newId() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+}
+
+function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+function fmtDate(iso) {
+  const d = new Date(iso);
+  if (isNaN(d)) return '';
+  return `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`;
+}
+const pad2 = n => String(n).padStart(2, '0');
+function fmtDateTime(iso) {
+  const d = new Date(iso);
+  if (isNaN(d)) return '';
+  return `${d.getMonth() + 1}/${d.getDate()} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+}
+/** 今日の日付（端末の時刻で）"2026-12-11" */
+function todayYmd() {
+  const d = new Date();
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+}
+/** "2026-12-11" → "2026/12/11" */
+function fmtYmd(ymd) {
+  const [y, m, d] = String(ymd).split('-').map(Number);
+  return y && m && d ? `${y}/${m}/${d}` : '';
+}
+
+/** 検索用に文字をそろえる：全角/半角・大文字/小文字・カタカナ/ひらがなの違いをなくす */
+function normalizeText(s) {
+  return String(s || '')
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[ァ-ヶ]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+}
+
+/** 画面下（または上）に短いお知らせを出す。action を渡すと「取り消す」などのボタン付きになる */
+function toast(message, type = 'info', opts = {}) {
+  const area = $('#toast-area');
+  const el = document.createElement('div');
+  el.className = 'toast' + (type === 'error' ? ' error' : '');
+  el.setAttribute('role', type === 'error' ? 'alert' : 'status');
+  const text = document.createElement('span');
+  text.textContent = message;
+  el.appendChild(text);
+  if (opts.action) {
+    el.classList.add('has-action');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'toast-action';
+    b.textContent = opts.action.label;
+    b.addEventListener('click', () => { el.remove(); opts.action.run(); });
+    el.appendChild(b);
+  }
+  area.appendChild(el);
+  setTimeout(() => el.remove(), opts.duration || (type === 'error' ? 6000 : 2600));
+}
+
+/** 保存エラーを人が読める日本語にする */
+function describeError(err) {
+  const name = err && err.name;
+  if (name === 'QuotaExceededError') return '保存容量が足りません。不要な写真やレシピを削除してから、もう一度お試しください。';
+  if (name === 'InvalidStateError' || name === 'UnknownError') return 'ブラウザのデータ保存領域にアクセスできませんでした。プライベートブラウズ中の場合は通常モードで開いてください。';
+  return (err && err.message) ? err.message : '原因不明のエラーが発生しました。';
+}
+
+/**
+ * 選択肢つきダイアログ。押したボタンの value を返す（Escで閉じたら ''）
+ * choices: [{ value, label, cls, onClick }]  onClick はボタンを押した瞬間に呼ばれる（共有メニューを開くため）
+ */
+function choiceDialog({ title, message = '', choices, focus = 'cancel', stack = false }) {
+  const d = $('#dialog');
+  if (d.open) d.close();
+  return new Promise(resolve => {
+    d.innerHTML = `
+      <form method="dialog">
+        <div class="dlg-body">
+          <h2>${esc(title)}</h2>
+          ${message ? `<p>${esc(message)}</p>` : ''}
+        </div>
+        <div class="dlg-actions ${stack ? 'stack' : ''}">
+          ${choices.map(c => `<button class="btn ${c.cls || 'btn-ghost'}" value="${esc(c.value)}">${esc(c.label)}</button>`).join('')}
+        </div>
+      </form>`;
+    choices.forEach(c => {
+      if (c.onClick) $(`button[value="${c.value}"]`, d).addEventListener('click', c.onClick);
+    });
+    d.returnValue = '';
+    d.addEventListener('close', () => resolve(d.returnValue), { once: true });
+    d.showModal();
+    ($(`button[value="${focus}"]`, d) || $('button', d)).focus();
+  });
+}
+
+/** 確認ダイアログ。OKなら true を返す（raw:true なら 'ok' / 'cancel' / ''(Escで閉じた) を返す） */
+async function confirmDialog({ title, message = '', ok = 'OK', cancel = 'キャンセル', danger = false, raw = false }) {
+  // 危険な操作では、うっかりEnterで実行しないよう「キャンセル」に焦点を置く
+  const v = await choiceDialog({
+    title, message, focus: 'cancel',
+    choices: [{ value: 'cancel', label: cancel, cls: 'btn-ghost' }, { value: 'ok', label: ok, cls: danger ? 'btn-danger' : 'btn-primary' }],
+  });
+  return raw ? v : v === 'ok';
+}
+
+/** お知らせだけのダイアログ */
+function alertDialog(title, message) {
+  return choiceDialog({ title, message, focus: 'ok', choices: [{ value: 'ok', label: 'OK', cls: 'btn-primary' }] });
+}
+
+/* =========================================================
+   データ保存（IndexedDB）
+   recipes : レシピ本文
+   photos  : 写真。 { id, blob(大きい画像), thumb(一覧用の小さい画像), width, height, createdAt }
+   meta    : 設定・管理用（schemaVersion, seeded など）
+   ========================================================= */
+const DB = (() => {
+  let dbPromise = null;
+
+  function open() {
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise((resolve, reject) => {
+      if (!window.indexedDB) { reject(new Error('このブラウザはデータ保存（IndexedDB）に対応していません。')); return; }
+      let req;
+      try { req = indexedDB.open(DB_NAME, DB_VERSION); } catch (e) { reject(e); return; }
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains('recipes')) db.createObjectStore('recipes', { keyPath: 'id' });
+        if (!db.objectStoreNames.contains('photos'))  db.createObjectStore('photos',  { keyPath: 'id' });
+        if (!db.objectStoreNames.contains('meta'))    db.createObjectStore('meta',    { keyPath: 'key' });
+        // 下書き： { key: 'new' | 'edit:ID' | 'dup:ID', draft, photos(下書き中の写真), savedAt }
+        if (!db.objectStoreNames.contains('drafts'))  db.createObjectStore('drafts',  { keyPath: 'key' });
+      };
+      req.onsuccess = () => {
+        const db = req.result;
+        db.onversionchange = () => db.close();
+        resolve(db);
+      };
+      req.onerror = () => reject(req.error);
+      req.onblocked = () => reject(new Error('別のタブでこのアプリが開いています。他のタブを閉じてから再読み込みしてください。'));
+    });
+    dbPromise.catch(() => { dbPromise = null; });
+    return dbPromise;
+  }
+
+  /** 1回のまとまった読み書き（トランザクション＝全部成功するか、全部なかったことになる処理単位） */
+  function run(storeNames, mode, fn) {
+    return open().then(db => new Promise((resolve, reject) => {
+      let t;
+      try { t = db.transaction(storeNames, mode); } catch (e) { reject(e); return; }
+      const stores = {};
+      [].concat(storeNames).forEach(n => { stores[n] = t.objectStore(n); });
+      let out;
+      t.oncomplete = () => resolve(out && 'value' in out ? out.value : undefined);
+      t.onerror = () => reject(t.error);
+      t.onabort = () => reject(t.error || new Error('保存が中断されました。'));
+      try { out = fn(stores); } catch (e) { try { t.abort(); } catch (_) {} reject(e); }
+    }));
+  }
+
+  function readInto(request) {
+    const box = {};
+    request.onsuccess = () => { box.value = request.result; };
+    return box;
+  }
+
+  return {
+    open,
+    getAllRecipes: () => run('recipes', 'readonly', s => readInto(s.recipes.getAll())),
+    putRecipes:    list => run('recipes', 'readwrite', s => { list.forEach(r => s.recipes.put(r)); }),
+    getPhoto:      id => run('photos', 'readonly', s => readInto(s.photos.get(id))),
+    getAllPhotoKeys: () => run('photos', 'readonly', s => readInto(s.photos.getAllKeys())),
+    deletePhotos:  ids => run('photos', 'readwrite', s => { ids.forEach(id => s.photos.delete(id)); }),
+    /** レシピ保存＋新しい写真の追加＋使わなくなった写真の削除を、1回でまとめて行う */
+    saveRecipeWithPhotos: (recipe, putPhotos, deleteIds, draftKey) => run(['recipes', 'photos', 'drafts'], 'readwrite', s => {
+      putPhotos.forEach(p => s.photos.put(p));
+      deleteIds.forEach(id => s.photos.delete(id));
+      s.recipes.put(recipe);
+      if (draftKey) s.drafts.delete(draftKey);
+    }),
+    deleteRecipeWithPhotos: (id, photoIds) => run(['recipes', 'photos', 'drafts'], 'readwrite', s => {
+      s.recipes.delete(id);
+      photoIds.forEach(pid => s.photos.delete(pid));
+      s.drafts.delete('edit:' + id);
+    }),
+    deleteRecipesWithPhotos: list => run(['recipes', 'photos', 'drafts'], 'readwrite', s => {
+      list.forEach(r => {
+        s.recipes.delete(r.id);
+        photoIdsOf(r).forEach(pid => s.photos.delete(pid));
+        s.drafts.delete('edit:' + r.id);
+      });
+    }),
+    getAllPhotos:  () => run('photos', 'readonly', s => readInto(s.photos.getAll())),
+    /** バックアップの読み込み。1回のトランザクションなので、途中で失敗したら何も変わらない */
+    importData: (mode, recipes, photos) => run(['recipes', 'photos'], 'readwrite', s => {
+      if (mode === 'replace') { s.recipes.clear(); s.photos.clear(); }
+      photos.forEach(p => s.photos.put(p));
+      recipes.forEach(r => s.recipes.put(r));
+    }),
+    getDraft:      key => run('drafts', 'readonly', s => readInto(s.drafts.get(key))),
+    getAllDraftKeys: () => run('drafts', 'readonly', s => readInto(s.drafts.getAllKeys())),
+    putDraft:      rec => run('drafts', 'readwrite', s => { s.drafts.put(rec); }),
+    deleteDrafts:  keys => run('drafts', 'readwrite', s => { keys.forEach(k => s.drafts.delete(k)); }),
+    getMeta:       key => run('meta', 'readonly', s => readInto(s.meta.get(key))).then(r => r ? r.value : undefined),
+    setMeta:       (key, value) => run('meta', 'readwrite', s => { s.meta.put({ key, value }); }),
+  };
+})();
+
+/* =========================================================
+   データ形式の移行（将来、形式を変えたときに古いデータを直す）
+   例）SCHEMA_VERSION を 2 に上げたら
+       MIGRATIONS[1] = r => { r.newField = r.oldField; delete r.oldField; return r; };
+   ========================================================= */
+const SAMPLE_YOMI = {
+  'sample-1': 'とりむねにくのゆずこしょうそてー',
+  'sample-2': 'こがしばたーのばすくちーずけーき',
+  'sample-3': 'とまととたまごのちゅうかいため',
+  'sample-4': 'ほうじちゃのぱうんどけーき',
+  'sample-5': 'ぶたばらとはくさいのみるふぃーゆなべ',
+  'sample-6': 'こめこのがとーしょこら',
+};
+const MIGRATIONS = {
+  // 版1 → 版2：よみがな欄を追加（手を加えていないサンプルには読みを入れておく）
+  1: r => ({ ...r, yomi: r.yomi || (r.sample && SAMPLE_YOMI[r.id]) || '' }),
+};
+
+/** 欠けている項目を既定値で埋めて、形をそろえる */
+function normalizeRecipe(r) {
+  const now = new Date().toISOString();
+  return {
+    id: r.id || newId(),
+    schemaVersion: SCHEMA_VERSION,
+    category: r.category === 'sweets' ? 'sweets' : 'dish',
+    title: String(r.title || ''),
+    yomi: String(r.yomi || ''),
+    coverPhotoId: r.coverPhotoId || null,
+    time: String(r.time || ''),
+    yield: String(r.yield || ''),
+    tags: Array.isArray(r.tags) ? r.tags.map(t => String(t).replace(/^[#＃]+/, '').trim()).filter(Boolean) : [],
+    ingredients: Array.isArray(r.ingredients) ? r.ingredients.map(i => ({
+      name: String(i.name || ''), amount: String(i.amount || ''), group: String(i.group || ''),
+    })) : [],
+    steps: Array.isArray(r.steps) ? r.steps.map(s => ({
+      text: String(s.text || ''), caution: String(s.caution || ''), photoId: s.photoId || null,
+    })) : [],
+    memo: String(r.memo || ''),
+    favorite: !!r.favorite,
+    cookedLog: Array.isArray(r.cookedLog) ? r.cookedLog.slice() : [],
+    sample: !!r.sample,
+    createdAt: r.createdAt || now,
+    updatedAt: r.updatedAt || r.createdAt || now,
+  };
+}
+
+function migrateRecipe(r) {
+  let v = Number(r.schemaVersion) || 1;
+  while (v < SCHEMA_VERSION) {
+    if (MIGRATIONS[v]) r = MIGRATIONS[v](r);
+    v++;
+  }
+  return normalizeRecipe(r);
+}
+
+/** レシピが使っている写真IDの一覧 */
+function photoIdsOf(r) {
+  return [r.coverPhotoId, ...r.steps.map(s => s.photoId)].filter(Boolean);
+}
+
+/* =========================================================
+   初回サンプルデータ
+   ========================================================= */
+function makeSamples() {
+  const base = Date.now();
+  // 新しい順で表示したときにUI参考と同じ並びになるよう、作成日時をずらす
+  const at = i => new Date(base - i * 60000).toISOString();
+  const ing = (name, amount, group = '') => ({ name, amount, group });
+  const step = (text, caution = '') => ({ text, caution, photoId: null });
+
+  const list = [
+    {
+      category: 'dish', title: '鶏むね肉の柚子胡椒ソテー', time: '20分', yield: '2人分',
+      tags: ['鶏肉', '時短', '和風'],
+      ingredients: [
+        ing('鶏むね肉', '1枚（約300g）'), ing('塩', '少々'), ing('片栗粉', '大さじ1'), ing('サラダ油', '大さじ1'),
+        ing('柚子胡椒', '小さじ1', 'ソース'), ing('醤油', '小さじ2', 'ソース'), ing('みりん', '大さじ1', 'ソース'), ing('水', '大さじ2', 'ソース'),
+      ],
+      steps: [
+        step('鶏むね肉は皮を取り、1cm厚さのそぎ切りにする。塩をふって5分おく。', '生の鶏肉を切ったまな板・包丁は、他の食材に使う前によく洗う。'),
+        step('出てきた水気をキッチンペーパーで拭き、片栗粉を薄くまぶす。'),
+        step('フライパンに油を中火で熱し、鶏肉を並べて両面を3分ずつ焼く。', '一番厚い部分を切って、中まで白くなっているか確認する。ピンク色なら追加で加熱。'),
+        step('ソースの材料を混ぜて回し入れ、全体に絡めて照りが出たら完成。'),
+      ],
+      memo: '片栗粉をまぶすと、むね肉でもしっとり。柚子胡椒は火を止める直前に入れると香りが立つ。',
+    },
+    {
+      category: 'sweets', title: '焦がしバターのバスクチーズケーキ', time: '50分＋冷却', yield: '15cm型1台',
+      tags: ['チーズ', 'オーブン', '冷やす'],
+      ingredients: [
+        ing('クリームチーズ', '200g'), ing('グラニュー糖', '60g'), ing('卵', '2個'),
+        ing('生クリーム', '100ml'), ing('薄力粉', '大さじ1'), ing('無塩バター', '20g'),
+      ],
+      steps: [
+        step('クリームチーズと卵を室温に戻す。型にクッキングシートをくしゃくしゃにして敷き込み、オーブンを230℃に予熱する。'),
+        step('小鍋にバターを入れて中火にかけ、茶色く香ばしくなったら火から下ろす。', '色づき始めると一気に焦げるので、泡が細かくなり薄茶色になったらすぐ火から下ろす。'),
+        step('ボウルにクリームチーズと砂糖を入れてなめらかに混ぜ、卵を1個ずつ加える。生クリーム、焦がしバター、ふるった薄力粉の順に混ぜる。'),
+        step('型に流し入れ、230℃のオーブンで25分焼く。表面に濃い焼き色がつけばOK。', '焼き上がりは中心がふるふる揺れるくらいが正解。焼きすぎると割れて食感が固くなる。'),
+        step('粗熱が取れたら型ごと冷蔵庫に入れ、一晩冷やす。'),
+      ],
+      memo: '次回は砂糖を50gに減らしてみる。',
+    },
+    {
+      category: 'dish', title: 'トマトと卵の中華炒め', time: '10分', yield: '2人分',
+      tags: ['卵', '時短', '中華'],
+      ingredients: [
+        ing('トマト', '2個'), ing('卵', '3個'), ing('長ねぎ', '1/3本'), ing('ごま油', '大さじ1と1/2'),
+        ing('鶏ガラスープの素', '小さじ1/2', 'A'), ing('砂糖', '小さじ1', 'A'), ing('塩こしょう', '少々', 'A'),
+      ],
+      steps: [
+        step('トマトはくし形切り、長ねぎは斜め薄切りにする。卵を溶いて塩少々を混ぜる。'),
+        step('フライパンにごま油大さじ1を強火で熱し、卵を流し入れて大きく混ぜ、半熟で取り出す。', '卵は火を通しすぎない。半熟で一度取り出すとふんわり仕上がる。'),
+        step('残りのごま油で長ねぎとトマトを1分炒め、Aで味をつけ、卵を戻してさっと合わせる。', 'トマトの水分で油がはねやすいので、顔を近づけすぎない。'),
+      ],
+      memo: '',
+    },
+    {
+      category: 'sweets', title: 'ほうじ茶のパウンドケーキ', time: '60分', yield: 'パウンド型1台',
+      tags: ['和素材', 'オーブン'],
+      ingredients: [
+        ing('無塩バター', '100g'), ing('砂糖', '90g'), ing('卵', '2個'), ing('薄力粉', '100g'),
+        ing('ベーキングパウダー', '小さじ1/2'), ing('ほうじ茶葉', '6g'), ing('牛乳', '大さじ2'),
+      ],
+      steps: [
+        step('バターと卵を室温に戻す。ほうじ茶葉はすり鉢などで細かくする。オーブンを170℃に予熱する。'),
+        step('バターと砂糖を白っぽくなるまで混ぜ、溶き卵を少しずつ加えて混ぜる。', '卵を一度に入れると分離する。大さじ1ずつ加えて、そのつどよく混ぜる。'),
+        step('薄力粉・ベーキングパウダー・茶葉をふるい入れ、ゴムべらでさっくり混ぜ、牛乳を加える。'),
+        step('型に流し入れ、170℃のオーブンで40分焼く。竹串を刺して生地がつかなければ完成。', '焼き上がり直後の型はとても熱い。必ずミトンを使う。'),
+      ],
+      memo: '一日おくと、しっとりして香りがなじむ。',
+    },
+    {
+      category: 'dish', title: '豚バラと白菜のミルフィーユ鍋', time: '30分', yield: '2人分',
+      tags: ['豚肉', '冬'],
+      ingredients: [
+        ing('豚バラ薄切り肉', '200g'), ing('白菜', '1/4株'), ing('しょうが', '1かけ'),
+        ing('水', '400ml', 'スープ'), ing('顆粒和風だし', '小さじ2', 'スープ'), ing('酒', '大さじ2', 'スープ'),
+        ing('醤油', '大さじ1', 'スープ'), ing('塩', '少々', 'スープ'),
+      ],
+      steps: [
+        step('白菜の葉と豚肉を交互に重ね、5cm幅に切る。しょうがは千切りにする。'),
+        step('切り口を上にして、鍋の外側から隙間なく詰めていく。中央にしょうがをのせる。'),
+        step('スープの材料を混ぜて注ぎ、蓋をして中火で15分煮る。', '豚肉は中まで完全に火を通す。赤い部分が残っていないか確認する。'),
+        step('ポン酢や柚子胡椒を添えて、取り分けていただく。'),
+      ],
+      memo: '締めはうどんか雑炊。',
+    },
+    {
+      category: 'sweets', title: '米粉のガトーショコラ', time: '45分＋冷却', yield: '15cm丸型1台',
+      tags: ['チョコ', 'グルテンフリー'],
+      ingredients: [
+        ing('ビターチョコレート', '100g'), ing('無塩バター', '60g'), ing('卵', '2個'),
+        ing('砂糖', '50g'), ing('米粉', '20g'), ing('ココアパウダー', '20g'),
+      ],
+      steps: [
+        step('型にクッキングシートを敷き、オーブンを170℃に予熱する。'),
+        step('チョコレートとバターを湯煎で溶かす。', '湯煎のお湯がボウルに入らないように。水分が入るとチョコが分離する。'),
+        step('別のボウルで卵と砂糖を、泡立て器でもったりするまで泡立てる。2を加えて混ぜる。'),
+        step('米粉とココアをふるい入れて混ぜ、型に流して170℃で30分焼く。', 'グルテンフリーにする場合は、チョコ・ココアの原材料表示に小麦が含まれていないか確認する。'),
+        step('完全に冷めたら冷蔵庫で冷やす。'),
+      ],
+      memo: '',
+    },
+  ];
+  return list.map((r, i) => normalizeRecipe({
+    ...r, id: 'sample-' + (i + 1), yomi: SAMPLE_YOMI['sample-' + (i + 1)],
+    sample: true, createdAt: at(i), updatedAt: at(i),
+  }));
+}
+
+/* =========================================================
+   アプリの状態
+   ========================================================= */
+const state = {
+  recipes: [],
+  searchIndex: new Map(),     // id -> 検索用にそろえた文字
+  query: '',
+  category: 'all',            // 'all' | 'dish' | 'sweets'
+  tags: new Set(),
+  favOnly: false,
+  sort: loadSort(),           // 'created' | 'updated' | 'name' | 'cooked'
+  backup: null,               // { lastExportAt, countAtExport, since, snoozeUntil }
+  listScrollY: 0,
+  ready: false,
+};
+
+function buildSearchIndex() {
+  state.searchIndex.clear();
+  for (const r of state.recipes) {
+    const parts = [
+      r.title, r.yomi,
+      ...r.tags, ...r.tags.map(t => '#' + t),
+      ...r.ingredients.map(i => i.name),
+      ...r.steps.map(s => s.text),
+    ];
+    state.searchIndex.set(r.id, normalizeText(parts.join('\n')));
+  }
+}
+
+function findRecipe(id) { return state.recipes.find(r => r.id === id); }
+
+function upsertRecipe(rec) {
+  const i = state.recipes.findIndex(r => r.id === rec.id);
+  if (i >= 0) state.recipes[i] = rec; else state.recipes.push(rec);
+  buildSearchIndex();
+}
+
+function removeRecipe(id) {
+  state.recipes = state.recipes.filter(r => r.id !== id);
+  buildSearchIndex();
+}
+
+async function loadAll() {
+  // 古い形式のデータがあれば移行して保存し直す
+  const raw = await DB.getAllRecipes();
+  const migrated = [];
+  const recipes = raw.map(r => {
+    const m = migrateRecipe(r);
+    if ((Number(r.schemaVersion) || 1) !== SCHEMA_VERSION) migrated.push(m);
+    return m;
+  });
+  if (migrated.length) await DB.putRecipes(migrated);
+  await DB.setMeta('schemaVersion', SCHEMA_VERSION);
+  state.recipes = recipes;
+  buildSearchIndex();
+}
+
+async function seedIfFirstRun() {
+  const seeded = await DB.getMeta('seeded');
+  if (seeded) return;
+  const existing = await DB.getAllRecipes();
+  if (existing.length === 0) await DB.putRecipes(makeSamples());
+  await DB.setMeta('seeded', true);
+}
+
+/** どのレシピからも使われていない写真・消えたレシピの下書きを削除する（念のための掃除）
+    ※下書き中の写真は drafts の中に入っているので、ここでは消えない */
+async function cleanupOrphans() {
+  const used = new Set(state.recipes.flatMap(photoIdsOf));
+  const keys = await DB.getAllPhotoKeys();
+  const orphans = keys.filter(k => !used.has(k));
+  if (orphans.length) await DB.deletePhotos(orphans);
+  const ids = new Set(state.recipes.map(r => r.id));
+  const draftKeys = await DB.getAllDraftKeys();
+  const staleDrafts = draftKeys.filter(k => /^(edit|dup):/.test(k) && !ids.has(k.replace(/^(edit|dup):/, '')));
+  if (staleDrafts.length) await DB.deleteDrafts(staleDrafts);
+}
+
+function loadSort() {
+  try { const v = localStorage.getItem(SORT_KEY); return SORTS.includes(v) ? v : 'created'; } catch (_) { return 'created'; }
+}
+function saveSort(v) {
+  try { localStorage.setItem(SORT_KEY, v); } catch (_) { /* 保存できない環境でも動作は続ける */ }
+}
+
+/* =========================================================
+   写真の縮小・圧縮（canvas＝ブラウザ内のお絵かき領域を使う）
+   ========================================================= */
+/** 一定時間で終わらなければ諦める（固まったままにならないように） */
+function withTimeout(promise, ms, message) {
+  let timer;
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(message)), ms); }),
+  ]).finally(() => clearTimeout(timer));
+}
+
+function isHeic(file) {
+  return /hei[cf]/i.test(file.type || '') || /\.(heic|heif)$/i.test(file.name || '');
+}
+
+/** 写真を読み込む。imageOrientation:'from-image' で、縦向き写真の回転情報(EXIF)どおりに正しい向きにする */
+async function decodeImage(file) {
+  if (window.createImageBitmap) {
+    try {
+      return await withTimeout(createImageBitmap(file, { imageOrientation: 'from-image' }), 20000, DECODE_FAIL_MSG);
+    } catch (_) { /* 下の方法で再挑戦 */ }
+  }
+  // <img> での読み込み（最近のブラウザは、こちらも回転情報どおりの向きで描画する）
+  const url = URL.createObjectURL(file);
+  try {
+    return await withTimeout(new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error(DECODE_FAIL_MSG));
+      img.src = url;
+    }), 20000, DECODE_FAIL_MSG);
+  } finally {
+    // 描画が終わるまでURLを生かしておく必要はない（読み込み完了時点で画像はメモリにある）
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+  }
+}
+
+function drawScaled(src, sw, sh, max) {
+  const scale = Math.min(1, max / Math.max(sw, sh));
+  const w = Math.max(1, Math.round(sw * scale));
+  const h = Math.max(1, Math.round(sh * scale));
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#fff';          // 透明部分のあるPNGが黒くならないように
+  ctx.fillRect(0, 0, w, h);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(src, 0, 0, w, h);
+  return c;
+}
+
+function canvasToJpeg(canvas, quality) {
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(b => b ? resolve(b) : reject(new Error('写真の圧縮に失敗しました。')), 'image/jpeg', quality);
+  });
+}
+
+/** 選んだ写真 → { id, blob(長辺1600px), thumb(長辺640px), ... } */
+async function processPhoto(file) {
+  if (file.type && !file.type.startsWith('image/') && !isHeic(file)) throw new Error('画像ファイルを選んでください。');
+  const src = await decodeImage(file);
+  const sw = src.naturalWidth || src.width;
+  const sh = src.naturalHeight || src.height;
+  if (!sw || !sh) throw new Error(DECODE_FAIL_MSG);
+  const main = drawScaled(src, sw, sh, PHOTO_MAX);
+  if (src.close) src.close();
+  const blob = await canvasToJpeg(main, PHOTO_QUALITY);
+  const thumbCanvas = drawScaled(main, main.width, main.height, THUMB_MAX);
+  const thumb = await canvasToJpeg(thumbCanvas, THUMB_QUALITY);
+  const result = { id: newId(), blob, thumb, width: main.width, height: main.height, createdAt: new Date().toISOString() };
+  main.width = main.height = 0; thumbCanvas.width = thumbCanvas.height = 0; // メモリを早めに手放す
+  return result;
+}
+
+/* =========================================================
+   写真の表示
+   ========================================================= */
+const thumbUrlCache = new Map(); // photoId -> サムネイルの表示用URL
+let pageUrls = [];               // 詳細画面などで一時的に作った表示用URL（画面を離れるときに片付け）
+
+async function getThumbUrl(photoId) {
+  if (thumbUrlCache.has(photoId)) return thumbUrlCache.get(photoId);
+  const p = await DB.getPhoto(photoId);
+  const blob = p && (p.thumb || p.blob);
+  if (!blob) return null;
+  const url = URL.createObjectURL(blob);
+  thumbUrlCache.set(photoId, url);
+  return url;
+}
+
+async function getFullUrl(photoId) {
+  const p = await DB.getPhoto(photoId);
+  if (!p || !p.blob) return null;
+  const url = URL.createObjectURL(p.blob);
+  pageUrls.push(url);
+  return url;
+}
+
+function forgetPhotos(ids) {
+  ids.forEach(id => {
+    const u = thumbUrlCache.get(id);
+    if (u) { URL.revokeObjectURL(u); thumbUrlCache.delete(id); }
+  });
+}
+
+function releasePageUrls() {
+  pageUrls.forEach(u => URL.revokeObjectURL(u));
+  pageUrls = [];
+}
+
+/** root内の <img data-photo="ID"> に画像を読み込む */
+function fillPhotos(root, resolveUrl = getThumbUrl) {
+  root.querySelectorAll('img[data-photo]').forEach(img => {
+    Promise.resolve(resolveUrl(img.dataset.photo)).then(url => {
+      if (!url || !img.isConnected) return;
+      img.onload = () => {
+        img.classList.add('loaded');
+        const label = img.parentElement && img.parentElement.querySelector('.ph-label');
+        if (label) label.remove();
+      };
+      img.src = url;
+    }).catch(() => { /* 写真が読めなくてもプレースホルダのまま表示 */ });
+  });
+}
+
+/* =========================================================
+   絞り込み・並び替え
+   ========================================================= */
+function matchesQuery(r) {
+  const words = normalizeText(state.query).split(/\s+/).map(w => w.replace(/^#/, '')).filter(Boolean);
+  if (!words.length) return true;
+  const text = state.searchIndex.get(r.id) || '';
+  return words.every(w => text.includes(w));
+}
+function matchesTags(r) {
+  for (const t of state.tags) if (!r.tags.includes(t)) return false;
+  return true;
+}
+function matchesCategory(r) {
+  return state.category === 'all' || r.category === state.category;
+}
+function matchesFav(r) {
+  return !state.favOnly || r.favorite;
+}
+const cmpDesc = (a, b) => (a < b ? 1 : a > b ? -1 : 0);
+/** 名前順のもと：よみがながあればそれ、なければ料理名（カタカナはひらがなとして扱う） */
+const nameKey = r => normalizeText((r.yomi || '').trim() || r.title || '');
+const lastCooked = r => r.cookedLog.reduce((m, d) => (d > m ? d : m), '');
+
+/** 並び替え：新しい順 / 更新順 / 名前順 / よく作る順 */
+function sortRecipes(list, by = state.sort) {
+  const l = list.slice();
+  const byCreated = (a, b) => cmpDesc(a.createdAt, b.createdAt);
+  switch (by) {
+    case 'updated': return l.sort((a, b) => cmpDesc(a.updatedAt, b.updatedAt) || byCreated(a, b));
+    case 'name':    return l.sort((a, b) => nameKey(a).localeCompare(nameKey(b), 'ja') || byCreated(a, b));
+    case 'cooked':  return l.sort((a, b) => (b.cookedLog.length - a.cookedLog.length) || cmpDesc(lastCooked(a), lastCooked(b)) || byCreated(a, b));
+    default:        return l.sort(byCreated);
+  }
+}
+
+/** 登録済みの全タグ。使われている数が多い順 → 一覧で先に出てくる順 */
+function allTags() {
+  const count = new Map();
+  const first = new Map();
+  let pos = 0;
+  for (const r of sortRecipes(state.recipes, 'created')) {
+    for (const t of r.tags) {
+      count.set(t, (count.get(t) || 0) + 1);
+      if (!first.has(t)) first.set(t, pos++);
+    }
+  }
+  return [...count.keys()].sort((a, b) => (count.get(b) - count.get(a)) || (first.get(a) - first.get(b)));
+}
+
+/* =========================================================
+   一覧画面
+   ========================================================= */
+function renderList() {
+  $('#total-count').textContent = state.recipes.length + '品';
+  renderBackupBanner();
+
+  // セグメント（件数は検索ワード・タグ・お気に入りの絞り込み後の数）
+  const base = state.recipes.filter(r => matchesQuery(r) && matchesTags(r) && matchesFav(r));
+  const counts = {
+    all: base.length,
+    dish: base.filter(r => r.category === 'dish').length,
+    sweets: base.filter(r => r.category === 'sweets').length,
+  };
+  const seg = [['all', 'すべて'], ['dish', CATEGORIES.dish.label], ['sweets', CATEGORIES.sweets.label]];
+  $('#segment').innerHTML = seg.map(([key, label]) => `
+    <button type="button" class="seg-btn" data-cat="${key}" aria-pressed="${state.category === key}">
+      <span class="dot" aria-hidden="true"></span>${label}<span class="count">${counts[key]}</span>
+    </button>`).join('');
+
+  // お気に入り（件数はほかの絞り込み後の数）
+  const favCount = state.recipes.filter(r => r.favorite && matchesQuery(r) && matchesTags(r) && matchesCategory(r)).length;
+  const favBtn = $('#fav-filter');
+  favBtn.setAttribute('aria-pressed', String(state.favOnly));
+  favBtn.innerHTML = `${icon(state.favOnly ? 'star-fill' : 'star')}お気に入り<span class="count">${favCount}</span>`;
+  $('#sort-select').value = state.sort;
+
+  // タグチップ（選択中なのに存在しなくなったタグは外す）
+  const tags = allTags();
+  for (const t of [...state.tags]) if (!tags.includes(t)) state.tags.delete(t);
+  $('#chips').innerHTML = tags.map(t => `
+    <li><button type="button" class="chip" data-tag="${esc(t)}" aria-pressed="${state.tags.has(t)}">
+      <span class="check" aria-hidden="true">✓</span>#${esc(t)}
+    </button></li>`).join('');
+  $('#chips').hidden = tags.length === 0;
+
+  // カード
+  const shown = sortRecipes(base.filter(matchesCategory));
+  const grid = $('#grid');
+  grid.innerHTML = shown.map(cardHTML).join('');
+  grid.hidden = shown.length === 0;
+  fillPhotos(grid);
+
+  // 絞り込み中の件数表示
+  const filtering = state.query.trim() || state.tags.size || state.category !== 'all' || state.favOnly;
+  const bar = $('#result-bar');
+  bar.hidden = !filtering || shown.length === 0;
+  bar.innerHTML = (filtering && shown.length)
+    ? `<span>${shown.length}品 見つかりました</span>
+       <button type="button" class="link-btn" data-action="clear-filters">条件をクリア</button>`
+    : '';
+
+  // 空状態
+  const empty = $('#empty-slot');
+  if (state.recipes.length === 0) {
+    empty.innerHTML = `<div class="empty">
+      <div class="empty-emoji" aria-hidden="true">🍳</div>
+      <h2>まだレシピがありません</h2>
+      <p>お気に入りの一品を、写真と一緒に残してみましょう。<br>別の端末で書き出したバックアップがあれば、設定から読み込めます。</p>
+      <div class="detail-actions" style="justify-content:center;margin-top:0">
+        <a class="btn btn-primary" href="#/new">${icon('plus')}レシピを作成</a>
+        <a class="btn btn-ghost" href="#/settings">${icon('upload')}バックアップを読み込む</a>
+      </div>
+    </div>`;
+  } else if (shown.length === 0 && state.favOnly && !state.recipes.some(r => r.favorite)) {
+    empty.innerHTML = `<div class="empty">
+      <div class="empty-emoji" aria-hidden="true">⭐</div>
+      <h2>お気に入りはまだありません</h2>
+      <p>レシピの詳細画面で「お気に入り」を押すと、ここに集まります。</p>
+      <button type="button" class="btn btn-ghost" data-action="clear-filters">すべてのレシピを見る</button>
+    </div>`;
+  } else if (shown.length === 0) {
+    empty.innerHTML = `<div class="empty">
+      <div class="empty-emoji" aria-hidden="true">🥄</div>
+      <h2>ぴったりのレシピが見つかりませんでした</h2>
+      <p>検索ワードを短くしたり、タグの選択を減らしてみてください。</p>
+      <button type="button" class="btn btn-ghost" data-action="clear-filters">条件をクリア</button>
+    </div>`;
+  } else {
+    empty.innerHTML = '';
+  }
+}
+
+function cardHTML(r) {
+  const cat = r.category === 'sweets' ? 'sweets' : 'dish';
+  const meta = [r.time, r.yield, r.steps.length ? r.steps.length + 'ステップ' : ''].filter(Boolean).join(' · ');
+  const photo = r.coverPhotoId
+    ? `<img data-photo="${esc(r.coverPhotoId)}" alt="" loading="lazy" decoding="async"><span class="ph-label" aria-hidden="true">完成写真</span>`
+    : `<span class="ph-label" aria-hidden="true">完成写真</span>`;
+  return `
+    <a class="card" href="#/recipe/${encodeURIComponent(r.id)}">
+      <div class="photo">
+        <span class="badge ${cat}">${CATEGORIES[cat].label}</span>
+        ${r.favorite ? `<span class="fav-mark">${icon('star-fill')}<span class="vh">お気に入り</span></span>` : ''}
+        ${photo}
+      </div>
+      <div class="card-body">
+        <h2 class="card-title">${esc(r.title || '（無題のレシピ）')}</h2>
+        ${meta ? `<p class="card-meta">${esc(meta)}</p>` : ''}
+        ${r.tags.length ? `<p class="card-tags ${cat}">${r.tags.map(t => `<span>#${esc(t)}</span>`).join('')}</p>` : ''}
+      </div>
+    </a>`;
+}
+
+function setupListEvents() {
+  const input = $('#search-input');
+  const clearBtn = $('#search-clear');
+  input.addEventListener('input', () => {
+    state.query = input.value;
+    clearBtn.hidden = !input.value;
+    renderList();
+  });
+  input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) input.blur(); });
+  clearBtn.addEventListener('click', () => {
+    input.value = ''; state.query = ''; clearBtn.hidden = true;
+    renderList(); input.focus();
+  });
+
+  $('#segment').addEventListener('click', e => {
+    const btn = e.target.closest('.seg-btn');
+    if (!btn) return;
+    state.category = btn.dataset.cat;
+    renderList();
+  });
+
+  $('#chips').addEventListener('click', e => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    const t = chip.dataset.tag;
+    state.tags.has(t) ? state.tags.delete(t) : state.tags.add(t);
+    renderList();
+    $(`#chips .chip[data-tag="${CSS.escape(t)}"]`)?.focus();
+  });
+
+  $('#fav-filter').addEventListener('click', () => {
+    state.favOnly = !state.favOnly;
+    renderList();
+  });
+
+  $('#sort-select').addEventListener('change', e => {
+    state.sort = SORTS.includes(e.target.value) ? e.target.value : 'created';
+    saveSort(state.sort);
+    renderList();
+  });
+
+  $('#view-list').addEventListener('click', e => {
+    if (e.target.closest('[data-action="clear-filters"]')) {
+      clearFilters();
+      renderList();
+    } else if (e.target.closest('[data-action="backup-export"]')) {
+      startExport();
+    } else if (e.target.closest('[data-action="backup-snooze"]')) {
+      // 1週間は表示しない（記録を保存してから消す）
+      saveBackupMeta({ snoozeUntil: new Date(Date.now() + 7 * 864e5).toISOString() }).then(renderBackupBanner);
+    }
+  });
+}
+
+/* =========================================================
+   バックアップのおすすめ（30日以上たった／5品以上増えた）
+   ========================================================= */
+function backupNudge() {
+  const b = state.backup;
+  if (!b || !state.recipes.some(r => !r.sample)) return null; // サンプルしかないうちは出さない
+  if (b.snoozeUntil && Date.now() < Date.parse(b.snoozeUntil)) return null;
+  const base = Date.parse(b.lastExportAt || b.since);
+  const days = Math.floor((Date.now() - base) / 864e5);
+  const added = state.recipes.length - (b.countAtExport || 0);
+  if (days >= BACKUP_NUDGE_DAYS) {
+    return b.lastExportAt ? `前回の書き出しから<strong>${days}日</strong>たっています。` : 'まだ一度もバックアップしていません。';
+  }
+  if (added >= BACKUP_NUDGE_ADDED) {
+    return b.lastExportAt ? `前回の書き出しから<strong>${added}品</strong>増えています。` : `レシピが<strong>${added}品</strong>増えました。`;
+  }
+  return null;
+}
+
+function renderBackupBanner() {
+  const slot = $('#backup-banner');
+  const msg = backupNudge();
+  slot.innerHTML = msg ? `
+    <div class="backup-banner" role="note">
+      <p>${msg}バックアップしませんか？</p>
+      <div class="banner-actions">
+        <button type="button" class="btn btn-ghost btn-sm" data-action="backup-export">${icon('download')}書き出す</button>
+        <button type="button" class="icon-btn" data-action="backup-snooze" aria-label="このお知らせを閉じる（1週間表示しません）">${icon('x')}</button>
+      </div>
+    </div>` : '';
+}
+
+async function saveBackupMeta(patch) {
+  state.backup = { ...state.backup, ...patch };
+  try { await DB.setMeta('backup', state.backup); } catch (_) { /* 記録できなくても動作は続ける */ }
+}
+
+function clearFilters() {
+  state.query = ''; state.category = 'all'; state.tags.clear(); state.favOnly = false;
+  $('#search-input').value = ''; $('#search-clear').hidden = true;
+}
+
+/* =========================================================
+   詳細画面
+   ========================================================= */
+function renderDetail(id) {
+  const r = findRecipe(id);
+  if (!r) { renderMessage('レシピが見つかりませんでした', '削除されたか、URLが間違っている可能性があります。'); return; }
+  const cat = r.category;
+  document.title = r.title + '｜わたしのレシピ帳';
+
+  const facts = [['時間', r.time], ['分量', r.yield], ['手順', r.steps.length ? r.steps.length + 'ステップ' : '']]
+    .filter(([, v]) => v)
+    .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
+
+  $('#view-page').innerHTML = `
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <button type="button" class="btn btn-text back-btn" data-act="back">${icon('back')}一覧へ</button>
+        <a class="btn btn-primary btn-sm" href="#/edit/${encodeURIComponent(r.id)}">${icon('edit')}編集</a>
+      </div>
+    </header>
+    <main class="wrap detail ${cat}">
+      <div class="detail-hero">
+        <div class="photo hero-photo">
+          ${r.coverPhotoId ? `<img data-photo="${esc(r.coverPhotoId)}" alt="${esc(r.title)}の完成写真">` : ''}
+          <span class="ph-label" aria-hidden="true">完成写真</span>
+        </div>
+        <div class="detail-info">
+          <span class="cat-pill">${CATEGORIES[cat].label}</span>
+          <h1 class="detail-title">${esc(r.title || '（無題のレシピ）')}</h1>
+          ${facts ? `<dl class="facts">${facts}</dl>` : ''}
+          ${r.tags.length ? `<div class="tag-row">${r.tags.map(t =>
+            `<button type="button" class="chip tag-link" data-act="tag" data-tag="${esc(t)}" aria-label="#${esc(t)} のレシピを一覧で見る">#${esc(t)}</button>`).join('')}</div>` : ''}
+          <div class="detail-actions">
+            ${r.steps.length ? `<a class="btn btn-primary" href="#/cook/${encodeURIComponent(r.id)}">${icon('play')}調理モード</a>` : ''}
+            <button type="button" class="btn btn-ghost btn-fav" data-act="fav" aria-pressed="${r.favorite}">${favInner(r)}</button>
+            <button type="button" class="btn btn-ghost btn-cooked" data-act="cooked">${icon('check')}作った！</button>
+          </div>
+          <p class="cook-stats" id="cook-stats">${cookStatsHTML(r)}</p>
+          <div class="detail-actions secondary-actions">
+            <button type="button" class="btn btn-ghost btn-sm" data-act="duplicate">${icon('copy')}複製してアレンジ</button>
+            <button type="button" class="btn btn-ghost btn-sm danger" data-act="delete">${icon('trash')}削除</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-body">
+        <div class="ingredients-col">
+          <section class="panel" aria-labelledby="h-ing">
+            <h2 class="sec-title" id="h-ing">材料 ${r.yield ? `<small>${esc(r.yield)}</small>` : ''}</h2>
+            ${ingredientsHTML(r)}
+          </section>
+        </div>
+        <div>
+          <section aria-labelledby="h-steps">
+            <h2 class="sec-title" id="h-steps">作り方</h2>
+            ${r.steps.length ? `<ol class="steps">${r.steps.map(stepHTML).join('')}</ol>` : '<p class="hint">手順はまだ登録されていません。</p>'}
+          </section>
+          ${r.memo.trim() ? `
+          <section class="panel" style="margin-top:28px" aria-labelledby="h-memo">
+            <h2 class="sec-title" id="h-memo">コツ・メモ</h2>
+            <p class="memo">${esc(r.memo)}</p>
+          </section>` : ''}
+          <p class="dates">登録 ${fmtDate(r.createdAt)} ・ 更新 ${fmtDate(r.updatedAt)}</p>
+        </div>
+      </div>
+    </main>`;
+  fillPhotos($('#view-page'), getFullUrl);
+}
+
+function ingredientsHTML(r) {
+  if (!r.ingredients.length) return '<p class="hint">材料はまだ登録されていません。</p>';
+  // グループなし → グループあり（出てきた順）にまとめる
+  const groups = new Map([['', []]]);
+  r.ingredients.forEach(it => {
+    const g = it.group.trim();
+    if (!groups.has(g)) groups.set(g, []);
+    groups.get(g).push(it);
+  });
+  const row = it => `<li><button type="button" class="ing" data-act="ing" aria-pressed="false">
+      <span class="ing-check">${icon('check')}</span>
+      <span class="ing-name">${esc(it.name)}</span>
+      <span class="ing-amount">${esc(it.amount)}</span>
+    </button></li>`;
+  let html = '';
+  for (const [g, items] of groups) {
+    if (!items.length) continue;
+    if (g) html += `<h3 class="ing-group">${esc(g)}</h3>`;
+    html += `<ul class="ing-list">${items.map(row).join('')}</ul>`;
+  }
+  return html + '<p class="hint">タップでチェックできます（買い物・計量の確認用）</p>';
+}
+
+function stepHTML(s, i) {
+  return `<li class="step">
+    <span class="step-num" aria-hidden="true">${i + 1}</span>
+    <div>
+      <span class="vh">ステップ${i + 1}</span>
+      <p class="step-text">${esc(s.text)}</p>
+      ${s.caution ? `<div class="caution" role="note">${icon('warn')}<p><span class="vh">注意：</span>${esc(s.caution)}</p></div>` : ''}
+      ${s.photoId ? `<div class="photo step-photo"><img data-photo="${esc(s.photoId)}" alt="ステップ${i + 1}の写真" loading="lazy"><span class="ph-label" aria-hidden="true">写真</span></div>` : ''}
+    </div>
+  </li>`;
+}
+
+function favInner(r) {
+  return `${icon(r.favorite ? 'star-fill' : 'star')}お気に入り`;
+}
+
+function cookStatsHTML(r) {
+  if (!r.cookedLog.length) return '<span>まだ「作った！」の記録はありません</span>';
+  return `<span>作った回数 <strong>${r.cookedLog.length}回</strong></span>
+          <span>最後に作った日 <strong>${fmtYmd(lastCooked(r))}</strong></span>`;
+}
+
+function refreshCookStats(id) {
+  const el = $('#cook-stats');
+  if (el && currentRoute && currentRoute.name === 'recipe' && currentRoute.id === id) el.innerHTML = cookStatsHTML(findRecipe(id));
+  if (cook && cook.id === id && cook.index >= findRecipe(id).steps.length) renderCookStep();
+}
+
+/** お気に入り・作った記録だけを保存（「更新順」は変えない） */
+async function saveQuiet(next) {
+  await DB.putRecipes([next]);
+  upsertRecipe(next);
+}
+
+async function toggleFavorite(id, btn) {
+  const r = findRecipe(id);
+  if (!r) return;
+  const next = { ...r, favorite: !r.favorite };
+  try {
+    await saveQuiet(next);
+    if (btn && btn.isConnected) { btn.setAttribute('aria-pressed', String(next.favorite)); btn.innerHTML = favInner(next); }
+    toast(next.favorite ? 'お気に入りに追加しました' : 'お気に入りから外しました');
+  } catch (err) {
+    toast('保存できませんでした：' + describeError(err), 'error');
+  }
+}
+
+/** 「作った！」を今日の日付で記録。直後のお知らせから取り消せる */
+async function recordCooked(id) {
+  const r = findRecipe(id);
+  if (!r) return false;
+  const day = todayYmd();
+  const next = { ...r, cookedLog: [...r.cookedLog, day] };
+  try {
+    await saveQuiet(next);
+    if (cook && cook.id === id) cook.recorded = true;
+    refreshCookStats(id);
+    toast(`「作った！」を記録しました（${next.cookedLog.length}回目）`, 'info', {
+      duration: 8000,
+      action: { label: '取り消す', run: () => undoCooked(id, day) },
+    });
+    return true;
+  } catch (err) {
+    toast('記録できませんでした：' + describeError(err), 'error');
+    return false;
+  }
+}
+
+async function undoCooked(id, day) {
+  const r = findRecipe(id);
+  if (!r) return;
+  const i = r.cookedLog.lastIndexOf(day);
+  if (i < 0) return;
+  const log = r.cookedLog.slice();
+  log.splice(i, 1);
+  try {
+    await saveQuiet({ ...r, cookedLog: log });
+    if (cook && cook.id === id) cook.recorded = false;
+    refreshCookStats(id);
+    toast('記録を取り消しました');
+  } catch (err) {
+    toast('取り消せませんでした：' + describeError(err), 'error');
+  }
+}
+
+async function deleteRecipeFlow(id) {
+  const r = findRecipe(id);
+  if (!r) return;
+  const ok = await confirmDialog({
+    title: 'このレシピを削除しますか？',
+    message: `「${r.title}」を削除します。写真も一緒に削除され、元に戻せません。`,
+    ok: '削除する', cancel: 'やめる', danger: true,
+  });
+  if (!ok) return;
+  try {
+    const ids = photoIdsOf(r);
+    await DB.deleteRecipeWithPhotos(id, ids);
+    forgetPhotos(ids);
+    removeRecipe(id);
+    toast('削除しました');
+    goBack('#/');
+  } catch (err) {
+    toast('削除できませんでした：' + describeError(err), 'error');
+  }
+}
+
+function renderMessage(title, message) {
+  document.title = 'わたしのレシピ帳';
+  $('#view-page').innerHTML = `
+    <header class="topbar"><div class="wrap topbar-in">
+      <a class="btn btn-text back-btn" href="#/">${icon('back')}一覧へ</a>
+    </div></header>
+    <main class="wrap message-page">
+      <div class="empty-emoji" aria-hidden="true">🍽</div>
+      <h1>${esc(title)}</h1>
+      ${message ? `<p>${esc(message)}</p>` : ''}
+    </main>`;
+}
+
+/* =========================================================
+   作成・編集画面
+   ed = 編集中の情報（画面を離れたら null）
+   写真は「保存」を押すまで保存場所に書き込まず、メモリ上(pending)に置いておく。
+   こうすると、キャンセルしたときに使われない写真が保存場所に残らない。
+   ========================================================= */
+let ed = null;
+
+const blankIngredient = () => ({ name: '', amount: '', group: '' });
+const blankStep = () => ({ text: '', caution: '', photoId: null });
+
+async function openEditor(rt, token) {
+  let draft;
+  let originalPhotoIds = [];
+  const pending = new Map();
+
+  if (rt.name === 'new') {
+    draft = normalizeRecipe({
+      id: newId(),
+      category: state.category === 'sweets' ? 'sweets' : 'dish',
+      ingredients: [blankIngredient(), blankIngredient(), blankIngredient()],
+      steps: [blankStep()],
+    });
+  } else {
+    const src = findRecipe(rt.id);
+    if (!src) { renderMessage('レシピが見つかりませんでした', '削除された可能性があります。'); return; }
+    draft = clone(src);
+    if (rt.name === 'edit') {
+      originalPhotoIds = photoIdsOf(src);
+    } else {
+      // 複製：写真も別のデータとしてコピーする（元を消しても複製側の写真が消えないように）
+      draft.id = newId();
+      draft.title = src.title + '（アレンジ）';
+      draft.favorite = false; draft.cookedLog = []; draft.sample = false;
+      const idMap = new Map();
+      for (const pid of photoIdsOf(src)) {
+        if (idMap.has(pid)) continue;
+        const p = await DB.getPhoto(pid).catch(() => null);
+        if (!p) { idMap.set(pid, null); continue; }
+        const copy = { id: newId(), blob: p.blob, thumb: p.thumb, width: p.width, height: p.height, createdAt: new Date().toISOString() };
+        pending.set(copy.id, copy);
+        idMap.set(pid, copy.id);
+      }
+      draft.coverPhotoId = draft.coverPhotoId ? idMap.get(draft.coverPhotoId) : null;
+      draft.steps.forEach(s => { s.photoId = s.photoId ? idMap.get(s.photoId) : null; });
+      if (token !== routeToken) return; // 写真をコピーしている間に別の画面へ移動した
+    }
+    if (!draft.ingredients.length) draft.ingredients.push(blankIngredient());
+    if (!draft.steps.length) draft.steps.push(blankStep());
+  }
+  pending.forEach(p => { p.url = URL.createObjectURL(p.thumb || p.blob); });
+
+  // 下書きは「新規」「レシピごとの編集」「レシピごとの複製」で別々に持つ
+  const draftKey = rt.name === 'new' ? 'new' : `${rt.name === 'edit' ? 'edit' : 'dup'}:${rt.id}`;
+  const saved = await DB.getDraft(draftKey).catch(() => null);
+  if (token !== routeToken) { pending.forEach(p => URL.revokeObjectURL(p.url)); return; }
+
+  ed = {
+    mode: rt.name, hash: location.hash, idx: histIdx, fromHash: prevHash,
+    draft, originalPhotoIds, pending,
+    jobs: new Set(), processing: new Set(),
+    baseline: rt.name === 'duplicate' ? '' : JSON.stringify(draft), // 複製はまだ保存されていないので最初から「未保存」扱い
+    leaving: false, saving: false, photoTarget: null,
+    draftKey, draftTimer: null, draftErrorShown: false,
+  };
+  renderEditor();
+
+  if (saved && saved.draft) {
+    const myEd = ed;
+    const ans = await confirmDialog({
+      title: '前回の下書きがあります。復元しますか？',
+      message: `${fmtDateTime(saved.savedAt)} に自動保存された「${saved.draft.title || '無題のレシピ'}」の下書きです。破棄すると元に戻せません。`,
+      ok: '復元する', cancel: '破棄する', raw: true,
+    });
+    if (ed !== myEd) return;
+    if (ans === 'ok') restoreDraft(saved);
+    else if (ans === 'cancel') { discardDraft(); toast('下書きを破棄しました'); }
+  }
+}
+
+function restoreDraft(saved) {
+  const d = normalizeRecipe(saved.draft);
+  if (ed.mode === 'edit') d.id = ed.draft.id;
+  (saved.photos || []).forEach(p => {
+    if (!ed.pending.has(p.id)) ed.pending.set(p.id, { ...p, url: URL.createObjectURL(p.thumb || p.blob) });
+  });
+  // 下書きのあとで消えた写真は参照しない
+  const okPhoto = id => id && (ed.pending.has(id) || ed.originalPhotoIds.includes(id)) ? id : null;
+  d.coverPhotoId = okPhoto(d.coverPhotoId);
+  d.steps.forEach(s => { s.photoId = okPhoto(s.photoId); });
+  if (!d.ingredients.length) d.ingredients.push(blankIngredient());
+  if (!d.steps.length) d.steps.push(blankStep());
+  ed.draft = d;
+  renderEditor();
+  toast('下書きを復元しました');
+}
+
+/* --- 下書きの自動保存 --- */
+function scheduleDraftSave() {
+  if (!ed || ed.leaving || ed.saving) return;
+  clearTimeout(ed.draftTimer);
+  ed.draftTimer = setTimeout(saveDraftNow, 700);
+}
+
+async function saveDraftNow() {
+  if (!ed || ed.leaving || ed.saving) return;
+  clearTimeout(ed.draftTimer);
+  const myEd = ed;
+  try {
+    if (!isDirty()) { await DB.deleteDrafts([ed.draftKey]); return; }
+    const used = new Set(photoIdsOf(ed.draft));
+    const photos = [...ed.pending.values()]
+      .filter(p => used.has(p.id))
+      .map(({ id, blob, thumb, width, height, createdAt }) => ({ id, blob, thumb, width, height, createdAt }));
+    const savedAt = new Date().toISOString();
+    await DB.putDraft({ key: ed.draftKey, mode: ed.mode, draft: clone(ed.draft), photos, savedAt });
+    if (ed === myEd && !ed.leaving) {
+      const st = $('#draft-status');
+      if (st) st.textContent = `下書きを自動保存しました（${fmtDateTime(savedAt).split(' ')[1]}）`;
+    }
+  } catch (err) {
+    if (ed === myEd && !ed.draftErrorShown) {
+      ed.draftErrorShown = true;
+      toast('下書きを自動保存できませんでした：' + describeError(err), 'error');
+    }
+  }
+}
+
+function discardDraft() {
+  if (!ed) return;
+  clearTimeout(ed.draftTimer);
+  DB.deleteDrafts([ed.draftKey]).catch(() => {});
+}
+
+function isDirty() {
+  return !!ed && JSON.stringify(ed.draft) !== ed.baseline;
+}
+
+function closeEditor() {
+  if (!ed) return;
+  clearTimeout(ed.draftTimer);
+  ed.pending.forEach(p => { if (p.url && !p.adopted) URL.revokeObjectURL(p.url); });
+  ed = null;
+}
+
+function editorPhotoUrl(id) {
+  const p = ed && ed.pending.get(id);
+  return p ? p.url : getThumbUrl(id);
+}
+
+function renderEditor() {
+  const d = ed.draft;
+  const heading = { new: 'レシピを作成', edit: 'レシピを編集', duplicate: 'アレンジ版を作成' }[ed.mode];
+  document.title = heading + '｜わたしのレシピ帳';
+  $('#view-page').innerHTML = `
+    <header class="topbar">
+      <div class="wrap narrow topbar-in">
+        <button type="button" class="btn btn-text back-btn" data-act="cancel">キャンセル</button>
+        <div class="topbar-title">
+          <h1 class="topbar-h">${heading}</h1>
+          <p class="draft-status" id="draft-status" aria-live="polite"></p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" data-act="save">保存</button>
+      </div>
+    </header>
+    <main class="wrap narrow editor ${d.category}" id="editor">
+      <section class="ed-section" aria-label="基本情報">
+        <div class="field">
+          <span class="label" id="cat-label">カテゴリ</span>
+          <div class="segment" role="radiogroup" aria-labelledby="cat-label">
+            ${['dish', 'sweets'].map(c => `
+              <label class="seg-btn" data-cat="${c}">
+                <input type="radio" class="vh" name="ed-cat" value="${c}" ${d.category === c ? 'checked' : ''}>
+                <span class="dot" aria-hidden="true"></span>${CATEGORIES[c].label}
+              </label>`).join('')}
+          </div>
+        </div>
+        <div class="field">
+          <label class="label" for="f-title">料理名 <span class="req">必須</span></label>
+          <input class="input" id="f-title" data-field="title" value="${esc(d.title)}" placeholder="例：鶏むね肉の柚子胡椒ソテー" autocomplete="off" aria-describedby="title-error">
+          <p class="field-error" id="title-error" hidden>${icon('warn')}料理名を入力してください</p>
+        </div>
+        <div class="field">
+          <label class="label" for="f-yomi">よみがな <span class="opt">任意・検索と名前順に使います</span></label>
+          <input class="input" id="f-yomi" data-field="yomi" value="${esc(d.yomi)}" placeholder="例：とりむねにくのゆずこしょうそてー" autocomplete="off">
+        </div>
+        <div class="field">
+          <span class="label">完成写真 <span class="opt">任意</span></span>
+          <div id="ed-cover"></div>
+        </div>
+        <div class="field field-row">
+          <div>
+            <label class="label" for="f-time">時間</label>
+            <input class="input" id="f-time" data-field="time" value="${esc(d.time)}" placeholder="例：20分" autocomplete="off">
+          </div>
+          <div>
+            <label class="label" for="f-yield">分量</label>
+            <input class="input" id="f-yield" data-field="yield" value="${esc(d.yield)}" placeholder="例：2人分" autocomplete="off">
+          </div>
+        </div>
+        <div class="field">
+          <label class="label" for="tag-input">タグ <span class="opt">Enterまたは「追加」でタグになります</span></label>
+          <div class="tag-edit-chips" id="ed-tag-chips"></div>
+          <div class="tag-input-row">
+            <input class="input" id="tag-input" placeholder="例：時短" autocomplete="off" enterkeyhint="done">
+            <button type="button" class="btn btn-ghost" data-act="add-tag">追加</button>
+          </div>
+          <div class="suggest" id="ed-tag-suggest"></div>
+        </div>
+      </section>
+
+      <section class="ed-section" aria-labelledby="h-ed-ing">
+        <h2 class="sec-title" id="h-ed-ing">材料</h2>
+        <p class="sec-hint">「グループ」欄に「A」「ソース」などを入れると、詳細画面で見出し付きでまとまります。</p>
+        <ol class="ing-rows" id="ed-ings"></ol>
+        <datalist id="group-list"></datalist>
+        <button type="button" class="btn btn-ghost add-btn" data-act="ing-add">${icon('plus')}材料を追加</button>
+      </section>
+
+      <section class="ed-section" aria-labelledby="h-ed-steps">
+        <h2 class="sec-title" id="h-ed-steps">作り方</h2>
+        <p class="sec-hint">注意書きは、詳細画面で手順のすぐ下に赤字で表示されます。</p>
+        <ol class="step-rows" id="ed-steps"></ol>
+        <button type="button" class="btn btn-ghost add-btn" data-act="step-add">${icon('plus')}手順を追加</button>
+      </section>
+
+      <section class="ed-section" aria-labelledby="h-ed-memo">
+        <h2 class="sec-title" id="h-ed-memo"><label for="f-memo">コツ・メモ</label></h2>
+        <textarea class="input" id="f-memo" data-field="memo" rows="3" placeholder="例：次回は砂糖を少し減らす">${esc(d.memo)}</textarea>
+      </section>
+
+      <div class="editor-footer">
+        <button type="button" class="btn btn-ghost" data-act="cancel">キャンセル</button>
+        <button type="button" class="btn btn-primary" data-act="save">保存する</button>
+      </div>
+    </main>`;
+  renderCover();
+  renderTagEditor();
+  renderIngredientRows();
+  renderStepRows();
+  autosizeAll();
+}
+
+/* --- 写真欄 --- */
+function photoSlotHTML(holder, kind, i) {
+  const photoId = kind === 'cover' ? holder.coverPhotoId : holder.photoId;
+  const busy = ed.processing.has(holder);
+  const iAttr = kind === 'step' ? `data-i="${i}"` : '';
+  const what = kind === 'cover' ? '完成写真' : `ステップ${i + 1}の写真`;
+  if (!photoId && !busy) {
+    return kind === 'cover'
+      ? `<div class="cover-slot"><button type="button" class="photo slot-empty" data-act="pick-photo" data-kind="cover">
+           ${icon('camera')}<span>写真を選ぶ・撮影する</span><small>自動で縮小して保存します</small></button></div>`
+      : `<div><button type="button" class="btn btn-ghost btn-sm" data-act="pick-photo" data-kind="step" ${iAttr}>${icon('camera')}写真を追加 <span class="opt">任意</span></button></div>`;
+  }
+  return `<div class="${kind}-slot">
+      <div class="photo">
+        ${photoId ? `<img data-photo="${esc(photoId)}" alt="${what}のプレビュー">` : ''}
+        <span class="ph-label" aria-hidden="true">${what}</span>
+        ${busy ? `<div class="processing" role="status"><span class="spinner" aria-hidden="true"></span>写真を縮小しています…</div>` : ''}
+      </div>
+      <div class="slot-actions">
+        <button type="button" class="btn btn-ghost btn-sm" data-act="pick-photo" data-kind="${kind}" ${iAttr} ${busy ? 'disabled' : ''}>${icon('camera')}差し替え</button>
+        <button type="button" class="btn btn-ghost btn-sm danger" data-act="remove-photo" data-kind="${kind}" ${iAttr} ${busy ? 'disabled' : ''}>${icon('trash')}写真を削除</button>
+      </div>
+    </div>`;
+}
+
+function renderCover() {
+  const box = $('#ed-cover');
+  box.innerHTML = photoSlotHTML(ed.draft, 'cover');
+  fillPhotos(box, editorPhotoUrl);
+}
+
+function pickPhoto(kind, i) {
+  ed.photoTarget = kind === 'cover' ? { holder: ed.draft, key: 'coverPhotoId' } : { holder: ed.draft.steps[i], key: 'photoId' };
+  const input = $('#photo-input');
+  input.value = '';
+  input.click();
+}
+
+function handlePickedFile(file) {
+  if (!ed || !ed.photoTarget || !file) return;
+  const myEd = ed;
+  const { holder, key } = ed.photoTarget;
+  ed.photoTarget = null;
+  ed.processing.add(holder);
+  rerenderPhotoHolder(holder);
+  const job = processPhoto(file)
+    .then(p => {
+      if (ed !== myEd) return;                 // もう編集画面を離れていたら何もしない
+      p.url = URL.createObjectURL(p.thumb);
+      ed.pending.set(p.id, p);
+      holder[key] = p.id;
+    })
+    .catch(err => toast(describeError(err), 'error'))
+    .finally(() => {
+      myEd.processing.delete(holder);
+      myEd.jobs.delete(job);
+      if (ed === myEd) { rerenderPhotoHolder(holder); scheduleDraftSave(); }
+    });
+  ed.jobs.add(job);
+}
+
+function rerenderPhotoHolder(holder) {
+  if (holder === ed.draft) { renderCover(); return; }
+  const i = ed.draft.steps.indexOf(holder);
+  if (i < 0) return;
+  const box = $(`#ed-steps [data-photo-box="${i}"]`);
+  if (!box) return;
+  box.innerHTML = photoSlotHTML(holder, 'step', i);
+  fillPhotos(box, editorPhotoUrl);
+}
+
+/* --- タグ --- */
+function renderTagEditor() {
+  const d = ed.draft;
+  $('#ed-tag-chips').innerHTML = d.tags.map((t, i) => `
+    <span class="chip-edit">#${esc(t)}<button type="button" class="icon-btn" data-act="tag-del" data-i="${i}" aria-label="タグ「${esc(t)}」を外す">${icon('x')}</button></span>`).join('');
+  renderTagSuggest();
+}
+
+function renderTagSuggest() {
+  const input = $('#tag-input');
+  const q = normalizeText(input ? input.value : '').replace(/^#/, '').trim();
+  const list = allTags()
+    .filter(t => !ed.draft.tags.includes(t))
+    .filter(t => !q || normalizeText(t).includes(q))
+    .slice(0, 14);
+  $('#ed-tag-suggest').innerHTML = list.length
+    ? `<span class="suggest-label">これまでのタグ：</span>` + list.map(t =>
+        `<button type="button" class="chip" data-act="tag-suggest" data-tag="${esc(t)}">＋ #${esc(t)}</button>`).join('')
+    : '';
+}
+
+function addTags(text) {
+  const parts = String(text).split(/[\s,、，#＃]+/).map(t => t.trim()).filter(Boolean);
+  let added = 0;
+  for (const t of parts) {
+    if (!ed.draft.tags.includes(t)) { ed.draft.tags.push(t); added++; }
+  }
+  renderTagEditor();
+  return added;
+}
+
+/* --- 材料 --- */
+function renderIngredientRows(focusSel) {
+  const list = ed.draft.ingredients;
+  $('#ed-ings').innerHTML = list.map((it, i) => `
+    <li class="ing-row">
+      <input class="input f-name" data-ing="${i}" data-key="name" value="${esc(it.name)}" placeholder="材料名" aria-label="材料${i + 1}の名前" autocomplete="off" enterkeyhint="next">
+      <input class="input f-amount" data-ing="${i}" data-key="amount" value="${esc(it.amount)}" placeholder="分量" aria-label="材料${i + 1}の分量" autocomplete="off" enterkeyhint="next">
+      <input class="input f-group" data-ing="${i}" data-key="group" value="${esc(it.group)}" placeholder="グループ" aria-label="材料${i + 1}のグループ（任意）" autocomplete="off" list="group-list" enterkeyhint="next">
+      <div class="move-tools">
+        <button type="button" class="icon-btn" data-act="ing-up" data-i="${i}" aria-label="材料${i + 1}を上へ" ${i === 0 ? 'disabled' : ''}>${icon('up')}</button>
+        <button type="button" class="icon-btn" data-act="ing-down" data-i="${i}" aria-label="材料${i + 1}を下へ" ${i === list.length - 1 ? 'disabled' : ''}>${icon('down')}</button>
+      </div>
+      <button type="button" class="icon-btn del del-tool" data-act="ing-del" data-i="${i}" aria-label="材料${i + 1}を削除">${icon('trash')}</button>
+    </li>`).join('');
+  updateGroupList();
+  if (focusSel) $(focusSel)?.focus();
+}
+
+function updateGroupList() {
+  const groups = [...new Set(ed.draft.ingredients.map(i => i.group.trim()).filter(Boolean))];
+  ['A', 'B', 'ソース', 'たれ', '仕上げ'].forEach(g => { if (!groups.includes(g)) groups.push(g); });
+  $('#group-list').innerHTML = groups.map(g => `<option value="${esc(g)}"></option>`).join('');
+}
+
+/* --- 手順 --- */
+function renderStepRows(focusSel) {
+  const list = ed.draft.steps;
+  $('#ed-steps').innerHTML = list.map((s, i) => `
+    <li class="step-edit">
+      <div class="step-edit-head">
+        <span class="step-num" aria-hidden="true">${i + 1}</span>
+        <span class="grow">ステップ ${i + 1}</span>
+        <button type="button" class="icon-btn" data-act="step-up" data-i="${i}" aria-label="ステップ${i + 1}を上へ" ${i === 0 ? 'disabled' : ''}>${icon('up')}</button>
+        <button type="button" class="icon-btn" data-act="step-down" data-i="${i}" aria-label="ステップ${i + 1}を下へ" ${i === list.length - 1 ? 'disabled' : ''}>${icon('down')}</button>
+        <button type="button" class="icon-btn del" data-act="step-del" data-i="${i}" aria-label="ステップ${i + 1}を削除">${icon('trash')}</button>
+      </div>
+      <textarea class="input" data-step="${i}" data-key="text" rows="3" placeholder="例：鶏肉をそぎ切りにして、塩をふる" aria-label="ステップ${i + 1}の手順">${esc(s.text)}</textarea>
+      <label class="caution-label" for="caution-${i}">${icon('warn')}注意書き <span class="opt">任意・赤字で表示されます</span></label>
+      <textarea class="input caution-input" id="caution-${i}" data-step="${i}" data-key="caution" rows="2" placeholder="例：油はねに注意">${esc(s.caution)}</textarea>
+      <div data-photo-box="${i}">${photoSlotHTML(s, 'step', i)}</div>
+    </li>`).join('');
+  fillPhotos($('#ed-steps'), editorPhotoUrl);
+  autosizeAll($('#ed-steps'));
+  if (focusSel) $(focusSel)?.focus();
+}
+
+function swap(arr, a, b) { [arr[a], arr[b]] = [arr[b], arr[a]]; }
+
+function autosize(el) {
+  el.style.height = 'auto';
+  el.style.height = el.scrollHeight + 2 + 'px';
+}
+function autosizeAll(root = $('#view-page')) {
+  root.querySelectorAll('textarea.input').forEach(autosize);
+}
+
+/* --- 保存 --- */
+function showTitleError(show) {
+  const input = $('#f-title');
+  const err = $('#title-error');
+  if (!input || !err) return;
+  err.hidden = !show;
+  input.setAttribute('aria-invalid', show ? 'true' : 'false');
+}
+
+function setSaving(busy) {
+  $$('[data-act="save"]').forEach(b => {
+    b.disabled = busy;
+    if (!b.dataset.label) b.dataset.label = b.textContent;
+    b.textContent = busy ? '保存中…' : b.dataset.label;
+  });
+}
+
+async function saveEditor() {
+  if (!ed || ed.saving) return;
+  const d = ed.draft;
+  if (!d.title.trim()) {
+    showTitleError(true);
+    const input = $('#f-title');
+    input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    input.focus({ preventScroll: true });
+    toast('料理名を入力してください', 'error');
+    return;
+  }
+  const myEd = ed;
+  ed.saving = true;
+  clearTimeout(ed.draftTimer);
+  setSaving(true);
+  try {
+    if (ed.jobs.size) await Promise.allSettled([...ed.jobs]); // 写真の縮小が終わるのを待つ
+    if (ed !== myEd) return;
+    const now = new Date().toISOString();
+    const existing = findRecipe(d.id);
+    const rec = normalizeRecipe({
+      ...d,
+      title: d.title.trim(), yomi: d.yomi.trim(), time: d.time.trim(), yield: d.yield.trim(), memo: d.memo.trim(),
+      // 何も入力していない行は保存しない
+      ingredients: d.ingredients
+        .filter(i => i.name.trim() || i.amount.trim())
+        .map(i => ({ name: i.name.trim(), amount: i.amount.trim(), group: i.group.trim() })),
+      steps: d.steps
+        .filter(s => s.text.trim() || s.caution.trim() || s.photoId)
+        .map(s => ({ text: s.text.trim(), caution: s.caution.trim(), photoId: s.photoId || null })),
+      sample: false,
+      createdAt: existing ? existing.createdAt : now,
+      updatedAt: now,
+    });
+    const used = new Set(photoIdsOf(rec));
+    const toPut = [...ed.pending.values()]
+      .filter(p => used.has(p.id))
+      .map(({ id, blob, thumb, width, height, createdAt }) => ({ id, blob, thumb, width, height, createdAt }));
+    const toDelete = ed.originalPhotoIds.filter(id => !used.has(id)); // 差し替え・削除された古い写真
+
+    await DB.saveRecipeWithPhotos(rec, toPut, toDelete, ed.draftKey); // 保存と同時に下書きも消す
+
+    ed.pending.forEach(p => { if (used.has(p.id)) { thumbUrlCache.set(p.id, p.url); p.adopted = true; } });
+    forgetPhotos(toDelete);
+    upsertRecipe(rec);
+    toast('保存しました');
+
+    ed.leaving = true;
+    const detailHash = '#/recipe/' + encodeURIComponent(rec.id);
+    if (ed.mode === 'edit' && ed.fromHash === detailHash && histIdx > 0) history.back();
+    else navigateReplace(detailHash);
+  } catch (err) {
+    toast('保存できませんでした：' + describeError(err), 'error');
+    if (ed === myEd) { ed.saving = false; setSaving(false); }
+  }
+}
+
+function askDiscard() {
+  return confirmDialog({
+    title: '変更が保存されていません',
+    message: 'このまま移動すると、入力した内容は失われます。',
+    ok: '保存せずに移動', cancel: '編集を続ける', danger: true,
+  });
+}
+
+async function cancelEditor() {
+  if (!ed) return;
+  if (isDirty()) {
+    if (!(await askDiscard()) || !ed) return;
+    discardDraft();
+  }
+  if (!ed) return;
+  ed.leaving = true;
+  goBack(ed.mode === 'edit' ? '#/recipe/' + encodeURIComponent(ed.draft.id) : '#/');
+}
+
+/* =========================================================
+   詳細・編集画面の操作（まとめて受け付ける）
+   ========================================================= */
+function setupPageEvents() {
+  const page = $('#view-page');
+
+  page.addEventListener('click', async e => {
+    // 材料シートの外側（暗い部分）を押したら閉じる
+    if (e.target.matches && e.target.matches('dialog.sheet')) { e.target.close(); return; }
+    const b = e.target.closest('[data-act]');
+    if (!b || b.disabled) return;
+    const act = b.dataset.act;
+    const i = Number(b.dataset.i);
+
+    // --- 調理モード ---
+    if (act === 'cook-close') return goBack('#/recipe/' + encodeURIComponent(cook ? cook.id : currentRoute.id));
+    if (act === 'cook-prev') return cookGo(-1);
+    if (act === 'cook-next') return cookGo(1);
+    if (act === 'cook-ings') { $('#ing-sheet').showModal(); return; }
+    if (act === 'sheet-close') { $('#ing-sheet').close(); return; }
+    if (act === 'timer-start') {
+      const sec = Number(b.dataset.sec);
+      startTimer(sec, `ステップ${b.dataset.stepno}・${fmtDur(sec)}`);
+      return;
+    }
+    if (act === 'cook-record') { if (cook) await recordCooked(cook.id); return; }
+
+    // --- 設定画面 ---
+    if (act === 'export') return startExport();
+    if (act === 'import') return startImport();
+    if (act === 'delete-samples') return deleteSamples();
+    if (act === 'persist') { await requestPersist(true); renderStorageInfo(); return; }
+
+    // --- 詳細画面 ---
+    if (act === 'back') return goBack('#/');
+    if (act === 'fav') return toggleFavorite(currentRoute.id, b);
+    if (act === 'cooked') return recordCooked(currentRoute.id);
+    if (act === 'ing') { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); return; }
+    if (act === 'tag') {
+      clearFilters();
+      state.tags.add(b.dataset.tag);
+      state.listScrollY = 0;
+      location.hash = '#/';
+      return;
+    }
+    if (act === 'duplicate') { location.hash = '#/duplicate/' + encodeURIComponent(currentRoute.id); return; }
+    if (act === 'delete') return deleteRecipeFlow(currentRoute.id);
+
+    // --- 作成・編集画面 ---
+    if (!ed) return;
+    await handleEditorClick(act, b, i);
+    if (ed && act !== 'save' && act !== 'cancel') scheduleDraftSave();
+  });
+
+  async function handleEditorClick(act, b, i) {
+    const d = ed.draft;
+    switch (act) {
+      case 'save': return saveEditor();
+      case 'cancel': return cancelEditor();
+      case 'pick-photo': return pickPhoto(b.dataset.kind, i);
+      case 'remove-photo':
+        if (b.dataset.kind === 'cover') { d.coverPhotoId = null; renderCover(); }
+        else { d.steps[i].photoId = null; rerenderPhotoHolder(d.steps[i]); }
+        return;
+      case 'add-tag': {
+        const input = $('#tag-input');
+        if (!input.value.trim()) { input.focus(); return; }
+        addTags(input.value); input.value = ''; renderTagSuggest(); input.focus();
+        return;
+      }
+      case 'tag-suggest': addTags(b.dataset.tag); $('#tag-input').focus(); return;
+      case 'tag-del': d.tags.splice(i, 1); renderTagEditor(); $('#tag-input').focus(); return;
+
+      case 'ing-add':
+        d.ingredients.push(blankIngredient());
+        renderIngredientRows(`#ed-ings [data-ing="${d.ingredients.length - 1}"][data-key="name"]`);
+        return;
+      case 'ing-del':
+        d.ingredients.splice(i, 1);
+        renderIngredientRows(d.ingredients.length ? `#ed-ings [data-act="ing-del"][data-i="${Math.min(i, d.ingredients.length - 1)}"]` : '[data-act="ing-add"]');
+        return;
+      case 'ing-up': case 'ing-down': {
+        const j = act === 'ing-up' ? i - 1 : i + 1;
+        swap(d.ingredients, i, j);
+        renderIngredientRows(`#ed-ings [data-act="${act}"][data-i="${j}"]:not(:disabled), #ed-ings [data-ing="${j}"][data-key="name"]`);
+        return;
+      }
+
+      case 'step-add':
+        d.steps.push(blankStep());
+        renderStepRows(`#ed-steps [data-step="${d.steps.length - 1}"][data-key="text"]`);
+        return;
+      case 'step-del': {
+        const s = d.steps[i];
+        if ((s.text.trim() || s.caution.trim() || s.photoId) &&
+            !(await confirmDialog({ title: `ステップ${i + 1}を削除しますか？`, message: '入力した手順・注意書き・写真が消えます。', ok: '削除する', cancel: 'やめる', danger: true }))) return;
+        d.steps.splice(i, 1);
+        renderStepRows(d.steps.length ? `#ed-steps [data-act="step-del"][data-i="${Math.min(i, d.steps.length - 1)}"]` : '[data-act="step-add"]');
+        return;
+      }
+      case 'step-up': case 'step-down': {
+        // 手順は {本文・注意書き・写真} をひとまとまりで入れ替えるので、全部一緒に移動する
+        const j = act === 'step-up' ? i - 1 : i + 1;
+        swap(d.steps, i, j);
+        renderStepRows(`#ed-steps [data-act="${act}"][data-i="${j}"]:not(:disabled), #ed-steps [data-step="${j}"][data-key="text"]`);
+        return;
+      }
+    }
+  }
+
+  page.addEventListener('input', e => {
+    if (!ed) return;
+    const el = e.target;
+    const d = ed.draft;
+    if (el.dataset.field) {
+      d[el.dataset.field] = el.value;
+      if (el.dataset.field === 'title' && el.value.trim()) showTitleError(false);
+    } else if (el.dataset.ing !== undefined) {
+      d.ingredients[Number(el.dataset.ing)][el.dataset.key] = el.value;
+    } else if (el.dataset.step !== undefined) {
+      d.steps[Number(el.dataset.step)][el.dataset.key] = el.value;
+    } else if (el.id === 'tag-input') {
+      renderTagSuggest();
+    }
+    if (el.tagName === 'TEXTAREA') autosize(el);
+    scheduleDraftSave();
+  });
+
+  page.addEventListener('change', e => {
+    if (!ed) return;
+    const el = e.target;
+    if (el.name === 'ed-cat') {
+      ed.draft.category = el.value;
+      $('#editor').classList.toggle('sweets', el.value === 'sweets');
+      $('#editor').classList.toggle('dish', el.value === 'dish');
+    } else if (el.dataset.ing !== undefined && el.dataset.key === 'group') {
+      updateGroupList();
+    }
+    scheduleDraftSave();
+  });
+
+  page.addEventListener('keydown', e => {
+    if (!ed || e.key !== 'Enter') return;
+    if (e.isComposing || e.keyCode === 229) return; // 日本語の変換確定のEnterは無視
+    const el = e.target;
+    if (el.id === 'tag-input') {
+      e.preventDefault();
+      if (el.value.trim()) { addTags(el.value); el.value = ''; renderTagSuggest(); }
+      return;
+    }
+    if (el.tagName === 'INPUT' && el.dataset.ing !== undefined) {
+      // 材料はEnterで次の欄へ。最後の行の分量・グループでEnterなら行を追加
+      e.preventDefault();
+      const i = Number(el.dataset.ing);
+      if (el.dataset.key === 'name') { $(`#ed-ings [data-ing="${i}"][data-key="amount"]`)?.focus(); return; }
+      if (i === ed.draft.ingredients.length - 1) {
+        ed.draft.ingredients.push(blankIngredient());
+        renderIngredientRows(`#ed-ings [data-ing="${i + 1}"][data-key="name"]`);
+        scheduleDraftSave();
+      } else {
+        $(`#ed-ings [data-ing="${i + 1}"][data-key="name"]`)?.focus();
+      }
+      return;
+    }
+    if (el.tagName === 'INPUT' && el.classList.contains('input')) e.preventDefault();
+  });
+
+  $('#photo-input').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    if (file) handlePickedFile(file);
+    e.target.value = '';
+  });
+
+  $('#backup-input').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (file) handleBackupFile(file);
+  });
+
+  // 調理モード：左右スワイプ・矢印キーでステップ移動
+  let touchX = null, touchY = null;
+  page.addEventListener('touchstart', e => {
+    if (!cook || e.touches.length !== 1) { touchX = null; return; }
+    touchX = e.touches[0].clientX; touchY = e.touches[0].clientY;
+  }, { passive: true });
+  page.addEventListener('touchend', e => {
+    if (!cook || touchX === null) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - touchX, dy = t.clientY - touchY;
+    touchX = null;
+    if ($('#ing-sheet')?.open) return;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) cookGo(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  document.addEventListener('keydown', e => {
+    if (!cook || e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey) return;
+    if ($('#ing-sheet')?.open || $('#dialog').open) return;
+    if (e.target.closest && e.target.closest('input, textarea, select')) return;
+    if (e.key === 'ArrowRight') cookGo(1);
+    else if (e.key === 'ArrowLeft') cookGo(-1);
+  });
+
+  $('#timer-dock').addEventListener('click', e => {
+    const stop = e.target.closest('[data-timer-stop]');
+    const cancel = e.target.closest('[data-timer-cancel]');
+    if (stop) removeTimer(stop.dataset.timerStop);
+    else if (cancel) removeTimer(cancel.dataset.timerCancel);
+  });
+}
+
+/* =========================================================
+   調理モード
+   ========================================================= */
+let cook = null;       // { id, index, recorded }
+let wakeLock = null;
+
+async function requestWakeLock() {
+  // 画面が自動で消えないようにする。使えない環境では何もしない
+  if (!('wakeLock' in navigator) || wakeLock) return;
+  try {
+    const lock = await navigator.wakeLock.request('screen');
+    if (!cook) { lock.release().catch(() => {}); return; }
+    wakeLock = lock;
+    lock.addEventListener('release', () => { if (wakeLock === lock) wakeLock = null; });
+  } catch (_) { /* 非対応・許可されない場合はそのまま */ }
+}
+function releaseWakeLock() {
+  if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
+}
+
+function renderCook(id) {
+  const r = findRecipe(id);
+  if (!r) { renderMessage('レシピが見つかりませんでした', '削除された可能性があります。'); return; }
+  cook = { id, index: 0, recorded: false };
+  document.body.classList.add('cooking');
+  document.title = '調理モード｜' + r.title;
+  $('#view-page').innerHTML = `
+    <div class="cook ${r.category}">
+      <header class="cook-top">
+        <button type="button" class="icon-btn cook-close" data-act="cook-close" aria-label="調理モードを終えて詳細に戻る">${icon('x')}</button>
+        <p class="cook-title">${esc(r.title)}</p>
+        <button type="button" class="btn btn-ghost btn-sm" data-act="cook-ings" aria-haspopup="dialog">${icon('list')}材料</button>
+      </header>
+      <div class="cook-progress" aria-hidden="true"><span id="cook-bar"></span></div>
+      <main class="wrap narrow cook-main" id="cook-main" tabindex="-1"></main>
+      <nav class="cook-nav" aria-label="ステップの移動">
+        <div class="cook-nav-in">
+          <button type="button" class="btn btn-ghost" data-act="cook-prev" id="cook-prev">${icon('back')}前へ</button>
+          <span class="cook-count" id="cook-count" aria-live="polite"></span>
+          <button type="button" class="btn btn-primary" data-act="cook-next" id="cook-next"></button>
+        </div>
+      </nav>
+      <dialog class="sheet" id="ing-sheet" aria-labelledby="sheet-title">
+        <div class="sheet-head">
+          <h2 class="sec-title" id="sheet-title">材料 ${r.yield ? `<small>${esc(r.yield)}</small>` : ''}</h2>
+          <button type="button" class="icon-btn" data-act="sheet-close" aria-label="材料を閉じる">${icon('x')}</button>
+        </div>
+        <div class="sheet-body">${ingredientsHTML(r)}</div>
+      </dialog>
+    </div>`;
+  renderCookStep();
+  requestWakeLock();
+}
+
+function renderCookStep() {
+  if (!cook) return;
+  const r = findRecipe(cook.id);
+  if (!r) return;
+  const n = r.steps.length;
+  const i = cook.index;
+  const main = $('#cook-main');
+  releasePageUrls();
+
+  if (n === 0) {
+    main.innerHTML = '<div class="cook-finish"><p>このレシピには手順が登録されていません。</p></div>';
+  } else if (i < n) {
+    const s = r.steps[i];
+    const durs = findDurations(s.text);
+    main.innerHTML = `
+      <div class="cook-step-head">
+        <span class="step-num" aria-hidden="true">${i + 1}</span>
+        <span class="cook-of">ステップ ${i + 1} / ${n}</span>
+      </div>
+      <p class="cook-text">${esc(s.text)}</p>
+      ${s.caution ? `<div class="caution" role="note">${icon('warn')}<p><span class="vh">注意：</span>${esc(s.caution)}</p></div>` : ''}
+      ${durs.length ? `<div class="timer-btns">${durs.map(d =>
+        `<button type="button" class="btn btn-timer" data-act="timer-start" data-sec="${d.sec}" data-stepno="${i + 1}">${icon('timer')}${d.label}のタイマー</button>`).join('')}</div>` : ''}
+      ${s.photoId ? `<div class="photo cook-photo"><img data-photo="${esc(s.photoId)}" alt="ステップ${i + 1}の写真"><span class="ph-label" aria-hidden="true">写真</span></div>` : ''}`;
+    fillPhotos(main, getFullUrl);
+  } else {
+    const doneToday = cook.recorded;
+    main.innerHTML = `
+      <div class="cook-finish">
+        <div class="big-emoji" aria-hidden="true">🍽</div>
+        <h2>完成です！おつかれさまでした</h2>
+        <p>${doneToday ? '「作った！」を記録しました。' : '作った記録を残しておきましょう。'}</p>
+        <div class="detail-actions">
+          <button type="button" class="btn btn-primary" data-act="cook-record" ${doneToday ? 'disabled' : ''}>${icon('check')}${doneToday ? '記録しました' : '作った！を記録'}</button>
+          <button type="button" class="btn btn-ghost" data-act="cook-close">詳細に戻る</button>
+        </div>
+      </div>`;
+  }
+
+  $('#cook-bar').style.width = n ? (Math.min(i + 1, n) / n * 100) + '%' : '0';
+  $('#cook-count').textContent = i < n ? `${i + 1} / ${n}` : '完成';
+  $('#cook-prev').disabled = i === 0;
+  const next = $('#cook-next');
+  next.disabled = i >= n;
+  next.innerHTML = i < n - 1 ? `次へ${icon('next')}` : `完成${icon('check')}`;
+}
+
+function cookGo(delta) {
+  if (!cook) return;
+  const n = findRecipe(cook.id)?.steps.length || 0;
+  const ni = Math.max(0, Math.min(n, cook.index + delta));
+  if (ni === cook.index) return;
+  cook.index = ni;
+  renderCookStep();
+  window.scrollTo(0, 0);
+}
+
+function endCook() {
+  if (!cook) return;
+  cook = null;
+  document.body.classList.remove('cooking');
+  releaseWakeLock();
+}
+
+/** 手順の文から「5分」「1時間半」「30秒」「3〜4分」などを探す */
+function findDurations(text) {
+  const t = String(text || '').normalize('NFKC');
+  const re = /(\d+(?:\.\d+)?)\s*時間\s*(?:(半)|(\d+)\s*分)?|(\d+)\s*(?:[〜~\-]\s*(\d+)\s*)?分(?:\s*(\d+)\s*秒)?|(\d+)\s*秒/g;
+  const secs = [];
+  let m;
+  while ((m = re.exec(t))) {
+    if (m[1]) secs.push(Math.round(parseFloat(m[1]) * 3600) + (m[2] ? 1800 : 0) + (m[3] ? Number(m[3]) * 60 : 0));
+    else if (m[4]) {
+      const extra = m[6] ? Number(m[6]) : 0;
+      secs.push(Number(m[4]) * 60 + (m[5] ? 0 : extra));
+      if (m[5]) secs.push(Number(m[5]) * 60 + extra);
+    } else if (m[7]) secs.push(Number(m[7]));
+  }
+  return [...new Set(secs)].filter(s => s > 0 && s <= 86400).slice(0, 4).map(sec => ({ sec, label: fmtDur(sec) }));
+}
+
+function fmtDur(sec) {
+  const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+  return (h ? h + '時間' : '') + (m ? m + '分' : '') + (s ? s + '秒' : '') || '0秒';
+}
+
+function fmtClock(ms) {
+  const t = Math.max(0, Math.ceil(ms / 1000));
+  const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
+  return h ? `${h}:${pad2(m)}:${pad2(s)}` : `${m}:${pad2(s)}`;
+}
+
+/* =========================================================
+   タイマー（複数同時OK。「終了予定の時刻」から残りを計算するので、
+   ほかのアプリを開いて戻ってもずれない）
+   ========================================================= */
+const timers = [];     // { id, label, sec, endAt, done }
+let tickHandle = null;
+let ringHandle = null;
+let ringUntil = 0;
+let audioCtx = null;
+
+/** 音の準備。iPhoneではボタンを押した瞬間にこれをしないと、あとで音が鳴らない */
+function primeAudio() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    const buf = audioCtx.createBuffer(1, 1, 22050);   // 無音を一瞬鳴らして「音を出してよい」状態にする
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf;
+    src.connect(audioCtx.destination);
+    src.start(0);
+  } catch (_) { /* 音が使えなくても画面表示で知らせる */ }
+}
+
+function beep() {
+  if (!audioCtx) return;
+  try {
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    const t0 = audioCtx.currentTime + 0.02;
+    for (let k = 0; k < 3; k++) {
+      const t = t0 + k * 0.25;
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = 'sine';
+      o.frequency.value = 880;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.35, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(t); o.stop(t + 0.2);
+    }
+  } catch (_) {}
+}
+
+function startTimer(sec, label) {
+  primeAudio();
+  timers.push({ id: newId(), label, sec, endAt: Date.now() + sec * 1000, done: false });
+  renderTimerDock();
+  if (!tickHandle) tickHandle = setInterval(tickTimers, 250);
+  toast(`${fmtDur(sec)}のタイマーを開始しました`);
+}
+
+function tickTimers() {
+  const now = Date.now();
+  let changed = false;
+  for (const t of timers) {
+    if (!t.done && now >= t.endAt) {
+      t.done = true; changed = true;
+      toast(`⏰ ${t.label}のタイマーが終わりました`, 'error', { duration: 8000 });
+    }
+  }
+  if (changed) {
+    renderTimerDock();
+    startRinging();
+    try { if (navigator.vibrate) navigator.vibrate([300, 150, 300, 150, 300]); } catch (_) {}
+  } else {
+    for (const t of timers) {
+      if (t.done) continue;
+      const el = document.querySelector(`[data-time="${t.id}"]`);
+      if (el) el.textContent = fmtClock(t.endAt - now);
+    }
+  }
+  if (!timers.some(t => !t.done) && tickHandle) { clearInterval(tickHandle); tickHandle = null; }
+}
+
+function startRinging() {
+  ringUntil = Date.now() + 60000;   // 最長1分鳴らす（止めるボタンですぐ止まる）
+  if (ringHandle) return;
+  beep();
+  ringHandle = setInterval(() => {
+    if (!timers.some(t => t.done) || Date.now() > ringUntil) { stopRinging(); return; }
+    beep();
+  }, 1500);
+}
+function stopRinging() {
+  clearInterval(ringHandle);
+  ringHandle = null;
+}
+
+function removeTimer(id) {
+  const i = timers.findIndex(t => t.id === id);
+  if (i >= 0) timers.splice(i, 1);
+  if (!timers.some(t => t.done)) stopRinging();
+  renderTimerDock();
+}
+
+function renderTimerDock() {
+  const dock = $('#timer-dock');
+  const now = Date.now();
+  dock.innerHTML = timers.map(t => `
+    <div class="timer ${t.done ? 'done' : ''}">
+      ${icon('timer')}
+      <div class="timer-info">
+        <span class="timer-label">${esc(t.label)}</span>
+        <span class="timer-time" data-time="${t.id}">${t.done ? '時間です！' : fmtClock(t.endAt - now)}</span>
+      </div>
+      ${t.done
+        ? `<button type="button" class="stop-btn" data-timer-stop="${t.id}">止める</button>`
+        : `<button type="button" class="icon-btn" data-timer-cancel="${t.id}" aria-label="${esc(t.label)}のタイマーを取り消す">${icon('x')}</button>`}
+    </div>`).join('');
+  dock.hidden = timers.length === 0;
+  document.body.classList.toggle('has-timers', timers.length > 0);
+  document.body.style.setProperty('--dock-h', dock.hidden ? '0px' : dock.offsetHeight + 'px');
+}
+
+/* =========================================================
+   書き出し（バックアップ）
+   形式：{ format, formatVersion, schemaVersion, exportedAt, recipeCount, photoCount,
+           recipes: [...], photos: [{ id, type, width, height, createdAt, data(Base64), thumb(Base64) }] }
+   ※下書きは書き出しません（保存済みのレシピだけ）
+   ========================================================= */
+function blobToBase64(blob) {
+  return new Promise((resolve, reject) => {
+    const fr = new FileReader();
+    fr.onload = () => resolve(String(fr.result).split(',')[1] || '');
+    fr.onerror = () => reject(fr.error || new Error('写真のデータを読み取れませんでした。'));
+    fr.readAsDataURL(blob);
+  });
+}
+
+function base64ToBlob(b64, type) {
+  const bin = atob(b64);                 // 壊れたデータならここでエラーになる
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Blob([bytes], { type });
+}
+
+function fmtBytes(n) {
+  if (!Number.isFinite(n)) return '—';
+  if (n < 1024) return n + ' B';
+  if (n < 1024 ** 2) return (n / 1024).toFixed(0) + ' KB';
+  if (n < 1024 ** 3) return (n / 1024 ** 2).toFixed(1) + ' MB';
+  return (n / 1024 ** 3).toFixed(1) + ' GB';
+}
+
+async function buildBackup() {
+  const recipes = state.recipes.map(clone);
+  const ids = [...new Set(recipes.flatMap(photoIdsOf))];
+  const photoParts = [];
+  let photoCount = 0;
+  for (const id of ids) {
+    const p = await DB.getPhoto(id);
+    if (!p || !p.blob) continue;
+    const entry = {
+      id, type: p.blob.type || 'image/jpeg', width: p.width, height: p.height, createdAt: p.createdAt,
+      data: await blobToBase64(p.blob),
+      thumb: p.thumb ? await blobToBase64(p.thumb) : '',
+    };
+    if (photoCount) photoParts.push(',');
+    photoParts.push(JSON.stringify(entry));
+    photoCount++;
+  }
+  const head = JSON.stringify({
+    format: BACKUP_FORMAT, formatVersion: 1, schemaVersion: SCHEMA_VERSION, appVersion: APP_VERSION,
+    exportedAt: new Date().toISOString(), recipeCount: recipes.length, photoCount, recipes,
+  });
+  // 写真が多くても1つの巨大な文字列を作らないよう、部品のまま Blob にする
+  const blob = new Blob([head.slice(0, -1), ',"photos":[', ...photoParts, ']}'], { type: 'application/json' });
+  return { blob, recipeCount: recipes.length, photoCount };
+}
+
+function downloadBlob(blob, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+
+let exporting = false;
+async function startExport() {
+  if (exporting) return;
+  if (!state.recipes.length) { toast('書き出すレシピがまだありません', 'error'); return; }
+  exporting = true;
+  let built;
+  try {
+    toast('書き出しの準備をしています…');
+    built = await buildBackup();
+  } catch (err) {
+    toast('書き出しの準備に失敗しました：' + describeError(err), 'error');
+    return;
+  } finally {
+    exporting = false;
+  }
+  const name = `recipe-backup-${todayYmd()}.json`;
+  const file = new File([built.blob], name, { type: 'application/json' });
+  let canShare = false;
+  try { canShare = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); } catch (_) {}
+
+  const done = () => {
+    saveBackupMeta({ lastExportAt: new Date().toISOString(), countAtExport: state.recipes.length, snoozeUntil: null });
+    toast(`${built.recipeCount}品（写真${built.photoCount}枚）を書き出しました`);
+    refreshAfterBackupChange();
+  };
+  const choices = [];
+  if (canShare) {
+    choices.push({
+      value: 'share', label: '共有する（AirDrop・「ファイル」に保存など）', cls: 'btn-primary',
+      // 共有メニューは「ボタンを押した瞬間」に開く必要があるため、ここで直接呼ぶ
+      onClick: () => {
+        navigator.share({ files: [file], title: 'わたしのレシピ帳のバックアップ' })
+          .then(done)
+          .catch(err => {
+            if (err && err.name === 'AbortError') return; // 共有メニューを閉じただけ
+            toast('共有できませんでした。「ファイルとして保存」をお試しください。', 'error');
+          });
+      },
+    });
+  }
+  choices.push({
+    value: 'download', label: canShare ? 'ファイルとして保存' : '保存する', cls: canShare ? 'btn-ghost' : 'btn-primary',
+    onClick: () => { downloadBlob(file, name); done(); },
+  });
+  choices.push({ value: 'cancel', label: 'やめる', cls: 'btn-ghost' });
+  await choiceDialog({
+    title: '書き出しの準備ができました',
+    message: `${built.recipeCount}品のレシピ（写真${built.photoCount}枚）・約${fmtBytes(file.size)}\nファイル名：${name}\n\n別の端末でこのファイルを「読み込む」と、写真ごと復元できます。`,
+    choices, focus: canShare ? 'share' : 'download', stack: true,
+  });
+}
+
+/* =========================================================
+   読み込み（バックアップから復元）
+   ========================================================= */
+const BROKEN_MSG = 'ファイルが壊れているため読み込めませんでした。';
+
+async function readBackupFile(file) {
+  let obj;
+  try { obj = JSON.parse(await file.text()); }
+  catch (_) { throw new Error('ファイルを読み取れませんでした。「わたしのレシピ帳」で書き出したバックアップ（recipe-backup-日付.json）を選んでください。'); }
+  if (!obj || typeof obj !== 'object' || obj.format !== BACKUP_FORMAT || !Array.isArray(obj.recipes)) {
+    throw new Error('このファイルは「わたしのレシピ帳」のバックアップではないようです。recipe-backup-日付.json という名前のファイルを選んでください。');
+  }
+  if (Number(obj.schemaVersion) > SCHEMA_VERSION) {
+    throw new Error('新しい版のアプリで書き出されたファイルです。このアプリを最新の版にしてから読み込んでください。');
+  }
+  const recipes = obj.recipes.map(r => {
+    if (!r || typeof r !== 'object' || typeof r.id !== 'string' || !r.id) throw new Error(BROKEN_MSG + '（レシピのデータが不完全です）');
+    return migrateRecipe(r);          // 古い版のデータなら、ここで今の形に直す
+  });
+  const photos = [];
+  for (const p of Array.isArray(obj.photos) ? obj.photos : []) {
+    if (!p || typeof p.id !== 'string' || typeof p.data !== 'string' || !p.data) throw new Error(BROKEN_MSG + '（写真のデータが不完全です）');
+    let blob, thumb;
+    try {
+      blob = base64ToBlob(p.data, p.type || 'image/jpeg');
+      thumb = p.thumb ? base64ToBlob(p.thumb, 'image/jpeg') : blob;
+    } catch (_) { throw new Error(BROKEN_MSG + '（写真のデータを読み取れません）'); }
+    photos.push({ id: p.id, blob, thumb, width: p.width || 0, height: p.height || 0, createdAt: p.createdAt || new Date().toISOString() });
+  }
+  // ファイルに入っていない写真は参照しない
+  const have = new Set(photos.map(p => p.id));
+  recipes.forEach(r => {
+    if (r.coverPhotoId && !have.has(r.coverPhotoId)) r.coverPhotoId = null;
+    r.steps.forEach(s => { if (s.photoId && !have.has(s.photoId)) s.photoId = null; });
+  });
+  const used = new Set(recipes.flatMap(photoIdsOf));
+  return { recipes, photos: photos.filter(p => used.has(p.id)), exportedAt: obj.exportedAt };
+}
+
+function startImport() {
+  const input = $('#backup-input');
+  input.value = '';
+  input.click();
+}
+
+async function handleBackupFile(file) {
+  let data;
+  try {
+    data = await readBackupFile(file);
+  } catch (err) {
+    await alertDialog('読み込めませんでした', `${describeError(err)}\n\n今のデータは何も変更していません。`);
+    return;
+  }
+  if (!data.recipes.length) {
+    await alertDialog('レシピが入っていません', 'このバックアップには、レシピが1品も入っていませんでした。今のデータは何も変更していません。');
+    return;
+  }
+  const when = data.exportedAt ? `\n書き出した日時：${fmtDate(data.exportedAt)} ${fmtDateTime(data.exportedAt).split(' ')[1] || ''}` : '';
+  const mode = await choiceDialog({
+    title: 'バックアップの中身を確認',
+    message: `${data.recipes.length}品のレシピ（写真${data.photos.length}枚）が入っています。${when}\n\n・追加する：今のレシピは残したまま追加します（同じレシピは上書き）\n・全部置き換える：今のレシピをすべて消して、このファイルの内容にします`,
+    choices: [
+      { value: 'merge', label: '追加する', cls: 'btn-primary' },
+      { value: 'replace', label: '全部置き換える', cls: 'btn-ghost danger' },
+      { value: 'cancel', label: 'やめる', cls: 'btn-ghost' },
+    ],
+    focus: 'cancel', stack: true,
+  });
+  if (mode !== 'merge' && mode !== 'replace') return;
+  if (mode === 'replace') {
+    const ok = await confirmDialog({
+      title: '本当に全部置き換えますか？',
+      message: `今このアプリに入っている ${state.recipes.length}品のレシピと写真は、すべて消えます。元に戻すことはできません。\n\n心配なときは「やめる」を押し、先に「書き出す」で今のデータを保存してください。`,
+      ok: '消して置き換える', cancel: 'やめる', danger: true,
+    });
+    if (!ok) return;
+  }
+  try {
+    await DB.importData(mode, data.recipes, data.photos);
+  } catch (err) {
+    await alertDialog('読み込みに失敗しました', `${describeError(err)}\n\n今のデータは何も変更していません。`);
+    return;
+  }
+  thumbUrlCache.forEach(u => URL.revokeObjectURL(u));
+  thumbUrlCache.clear();
+  await DB.setMeta('seeded', true).catch(() => {});
+  await loadAll();
+  cleanupOrphans().catch(() => {});
+  toast(`${data.recipes.length}品のレシピを読み込みました`);
+  refreshAfterBackupChange();
+}
+
+function refreshAfterBackupChange() {
+  if (!currentRoute) return;
+  if (currentRoute.name === 'settings') renderSettings();
+  else if (currentRoute.name === 'list') renderList();
+}
+
+/* =========================================================
+   設定画面
+   ========================================================= */
+const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+function renderSettings() {
+  document.title = '設定｜わたしのレシピ帳';
+  const b = state.backup || {};
+  const total = state.recipes.length;
+  const samples = state.recipes.filter(r => r.sample);
+  const photoCount = new Set(state.recipes.flatMap(photoIdsOf)).size;
+  const days = b.lastExportAt ? Math.floor((Date.now() - Date.parse(b.lastExportAt)) / 864e5) : null;
+  const lastText = b.lastExportAt ? `${fmtDate(b.lastExportAt)}（${days === 0 ? '今日' : days + '日前'}）` : 'まだありません';
+
+  $('#view-page').innerHTML = `
+    <header class="topbar">
+      <div class="wrap narrow topbar-in">
+        <button type="button" class="btn btn-text back-btn" data-act="back">${icon('back')}一覧へ</button>
+        <h1 class="topbar-title">設定</h1>
+        <span style="width:72px" aria-hidden="true"></span>
+      </div>
+    </header>
+    <main class="wrap narrow settings">
+      <section class="set-card" aria-labelledby="h-backup">
+        <h2 class="sec-title" id="h-backup">バックアップ</h2>
+        <p class="set-note">レシピはこの端末のブラウザの中だけに保存されています。PCとスマホのデータは自動では共有されないので、ときどき書き出して保管してください。</p>
+        <dl class="set-rows">
+          <div><dt>保存しているレシピ</dt><dd>${total}品・写真${photoCount}枚</dd></div>
+          <div><dt>最後に書き出した日</dt><dd>${lastText}</dd></div>
+        </dl>
+        <div class="detail-actions">
+          <button type="button" class="btn btn-primary" data-act="export" ${total ? '' : 'disabled'}>${icon('download')}書き出す</button>
+          <button type="button" class="btn btn-ghost" data-act="import">${icon('upload')}読み込む</button>
+        </div>
+        ${total ? '' : '<p class="hint">レシピがまだないため、書き出しはできません。</p>'}
+        <p class="hint">書き出したファイル（recipe-backup-日付.json）を、別の端末で「読み込む」と写真ごと復元できます。作成途中の下書きは書き出されません。</p>
+      </section>
+
+      <section class="set-card" aria-labelledby="h-storage">
+        <h2 class="sec-title" id="h-storage">保存容量</h2>
+        <div id="storage-info"><p class="set-note">計算しています…</p></div>
+      </section>
+
+      <section class="set-card" aria-labelledby="h-samples">
+        <h2 class="sec-title" id="h-samples">サンプルレシピ</h2>
+        <p class="set-note">最初に入っていた動作確認用のレシピです。自分で編集して保存したものは「自分のレシピ」として扱い、ここでは削除されません。</p>
+        <dl class="set-rows"><div><dt>残っているサンプル</dt><dd>${samples.length}品</dd></div></dl>
+        <button type="button" class="btn btn-ghost danger" data-act="delete-samples" ${samples.length ? '' : 'disabled'}>${icon('trash')}サンプルをまとめて削除</button>
+      </section>
+
+      <section class="set-card" aria-labelledby="h-about">
+        <h2 class="sec-title" id="h-about">このアプリについて</h2>
+        ${isIOS() && !isStandalone() ? `<p class="info-box">iPhoneでは、Safariで開いたときと「ホーム画面に追加」したアプリで、保存場所が別々になります。ふだんはホーム画面のアプリから使ってください。Safari側のデータは「書き出す」→アプリ側で「読み込む」で移せます。</p>` : ''}
+        <dl class="set-rows">
+          <div><dt>バージョン</dt><dd>${APP_VERSION}</dd></div>
+          <div><dt>表示モード</dt><dd>${isStandalone() ? 'ホーム画面のアプリ' : 'ブラウザ'}</dd></div>
+        </dl>
+      </section>
+    </main>`;
+  renderStorageInfo();
+}
+
+async function renderStorageInfo() {
+  const box = $('#storage-info');
+  let usage = null, quota = null, persisted = null, photoBytes = 0;
+  try { if (navigator.storage && navigator.storage.estimate) ({ usage, quota } = await navigator.storage.estimate()); } catch (_) {}
+  try { if (navigator.storage && navigator.storage.persisted) persisted = await navigator.storage.persisted(); } catch (_) {}
+  try { (await DB.getAllPhotos()).forEach(p => { photoBytes += (p.blob ? p.blob.size : 0) + (p.thumb && p.thumb !== p.blob ? p.thumb.size : 0); }); } catch (_) {}
+  if (!box || !box.isConnected) return;
+  const pct = usage != null && quota ? Math.min(100, usage / quota * 100) : null;
+  box.innerHTML = `
+    <dl class="set-rows">
+      <div><dt>このアプリが使っている量</dt><dd>${usage != null ? '約' + fmtBytes(usage) : '表示できません'}</dd></div>
+      <div><dt>そのうち写真</dt><dd>約${fmtBytes(photoBytes)}</dd></div>
+      <div><dt>使える量の目安</dt><dd>${quota ? '約' + fmtBytes(quota) : '表示できません'}</dd></div>
+      <div><dt>データの保護</dt><dd>${persisted === true ? '<span class="ok-text">有効（自動では消されません）</span>' : persisted === false ? 'ブラウザまかせ' : '確認できません'}</dd></div>
+    </dl>
+    ${pct != null ? `<div class="meter" role="img" aria-label="使用量 ${pct.toFixed(1)}%"><span style="width:${pct.toFixed(2)}%"></span></div>` : ''}
+    ${persisted === false ? `
+      <p class="set-note">端末の空き容量が少なくなると、ブラウザが古いデータを消すことがあります。下のボタンで「消さないで」とお願いできます（ブラウザによっては、ホーム画面に追加すると有効になります）。</p>
+      <button type="button" class="btn btn-ghost" data-act="persist">データの保護をお願いする</button>` : ''}
+    <p class="hint">写真は保存時に自動で縮小しているので、1枚あたり約200〜400KBです。</p>`;
+}
+
+async function requestPersist(showResult) {
+  try {
+    if (!navigator.storage || !navigator.storage.persist) { if (showResult) toast('このブラウザは対応していません', 'error'); return; }
+    if (await navigator.storage.persisted()) return;
+    const ok = await navigator.storage.persist();
+    if (showResult) toast(ok ? 'データの保護が有効になりました' : 'ブラウザが今は許可しませんでした。ホーム画面に追加すると有効になることがあります');
+  } catch (_) { /* 対応していなくても動作は続ける */ }
+}
+
+async function deleteSamples() {
+  const samples = state.recipes.filter(r => r.sample);
+  if (!samples.length) return;
+  const ok = await confirmDialog({
+    title: `サンプル${samples.length}品を削除しますか？`,
+    message: '自分で編集して保存したレシピは残ります。削除したサンプルは元に戻せません。',
+    ok: '削除する', cancel: 'やめる', danger: true,
+  });
+  if (!ok) return;
+  try {
+    await DB.deleteRecipesWithPhotos(samples);
+    samples.forEach(r => forgetPhotos(photoIdsOf(r)));
+    state.recipes = state.recipes.filter(r => !r.sample);
+    buildSearchIndex();
+    toast(`サンプル${samples.length}品を削除しました`);
+    renderSettings();
+  } catch (err) {
+    toast('削除できませんでした：' + describeError(err), 'error');
+  }
+}
+
+/* ホーム画面に追加したときの設定（Android/Chrome用。iPhoneは<head>のmetaタグを使う） */
+function setupManifest() {
+  if (!/^https?:$/.test(location.protocol)) return; // ファイルを直接開いているときは不要
+  const base = location.href.split('#')[0];
+  const iconHref = $('link[rel="apple-touch-icon"]').href;
+  const manifest = {
+    name: 'わたしのレシピ帳', short_name: 'レシピ帳', lang: 'ja',
+    start_url: base, scope: new URL('./', base).href, display: 'standalone',
+    background_color: '#FEFDFC', theme_color: '#FEFDFC',
+    icons: [{ src: iconHref, sizes: '512x512', type: 'image/png', purpose: 'any' }],
+  };
+  const link = document.createElement('link');
+  link.rel = 'manifest';
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
+  document.head.appendChild(link);
+}
+
+/* =========================================================
+   画面の切り替え（URLの # の部分で管理）
+   #/               一覧
+   #/recipe/ID      詳細
+   #/new            新規作成
+   #/edit/ID        編集
+   #/duplicate/ID   複製（アレンジ版を作成）
+   ========================================================= */
+let currentRoute = null;
+let curHash = null;
+let prevHash = null;
+let histIdx = 0;          // このアプリ内で何番目の履歴か（0なら「戻る」でアプリの外に出てしまう）
+let replacing = false;
+let routeToken = 0;
+
+function parseRoute() {
+  const parts = (location.hash.replace(/^#\/?/, '')).split('/').filter(Boolean).map(decodeURIComponent);
+  if (parts[0] === 'recipe' && parts[1])    return { name: 'recipe', id: parts[1] };
+  if (parts[0] === 'edit' && parts[1])      return { name: 'edit', id: parts[1] };
+  if (parts[0] === 'duplicate' && parts[1]) return { name: 'duplicate', id: parts[1] };
+  if (parts[0] === 'cook' && parts[1])      return { name: 'cook', id: parts[1] };
+  if (parts[0] === 'settings')              return { name: 'settings' };
+  if (parts[0] === 'new')                   return { name: 'new' };
+  return { name: 'list' };
+}
+
+/** アプリ内で1つ前に戻る。前がなければ fallback へ */
+function goBack(fallback) {
+  if (histIdx > 0) history.back();
+  else navigateReplace(fallback);
+}
+
+/** 履歴を増やさずに移動する */
+function navigateReplace(hash) {
+  if (location.hash === hash) { route(); return; }
+  replacing = true;
+  location.replace(hash);
+}
+
+/** 編集中に「戻る」などで離れようとしたとき：いったん編集画面に留まり、確認してから移動 */
+function guardLeave(targetHash) {
+  const st = history.state;
+  const targetIdx = st && typeof st.idx === 'number' ? st.idx : null;
+  history.pushState({ idx: ed.idx }, '', ed.hash);
+  histIdx = ed.idx;
+  askDiscard().then(ok => {
+    if (!ok || !ed) return;
+    discardDraft();
+    ed.leaving = true;
+    if (targetIdx !== null && targetIdx < ed.idx) history.go(targetIdx - ed.idx);
+    else location.hash = targetHash;
+  });
+}
+
+function route() {
+  const hash = location.hash || '#/';
+
+  if (ed && !ed.leaving && hash !== ed.hash && isDirty()) { guardLeave(hash); return; }
+
+  // 履歴の番号をつける
+  let st = history.state;
+  if (!st || typeof st.idx !== 'number') {
+    st = { idx: currentRoute === null ? 0 : (replacing ? histIdx : histIdx + 1) };
+    history.replaceState(st, '');
+  }
+  replacing = false;
+  histIdx = st.idx;
+  if (hash !== curHash) { prevHash = curHash; curHash = hash; }
+
+  const next = parseRoute();
+  if (currentRoute && currentRoute.name === 'list' && !$('#view-list').hidden) state.listScrollY = window.scrollY;
+
+  // 前の画面の片付け
+  releasePageUrls();
+  closeEditor();
+  endCook();
+  if ($('#dialog').open) $('#dialog').close();
+  const token = ++routeToken;
+  currentRoute = next;
+
+  const listView = $('#view-list');
+  const pageView = $('#view-page');
+
+  if (next.name === 'list') {
+    pageView.hidden = true; pageView.innerHTML = '';
+    listView.hidden = false;
+    document.title = 'わたしのレシピ帳';
+    if (state.ready) renderList();
+    requestAnimationFrame(() => window.scrollTo(0, state.listScrollY));
+    return;
+  }
+
+  listView.hidden = true;
+  pageView.hidden = false;
+  window.scrollTo(0, 0);
+
+  if (!state.ready) { pageView.innerHTML = '<main class="wrap message-page"><p>読み込み中…</p></main>'; return; }
+  if (next.name === 'recipe') renderDetail(next.id);
+  else if (next.name === 'cook') renderCook(next.id);
+  else if (next.name === 'settings') renderSettings();
+  else openEditor(next, token).catch(err => toast(describeError(err), 'error'));
+}
+
+/* =========================================================
+   起動
+   ========================================================= */
+async function init() {
+  setupListEvents();
+  setupPageEvents();
+  window.addEventListener('hashchange', route);
+  // タブを閉じる・ほかのアプリに切り替える直前に、下書きをすぐ保存する
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') { if (ed) saveDraftNow(); }
+    else {
+      tickTimers();                       // 戻ってきたら、終了予定時刻と比べてすぐ更新
+      if (cook) requestWakeLock();        // 画面が消えない設定は、切り替えると解除されるため掛け直す
+    }
+  });
+  window.addEventListener('pagehide', () => { if (ed) saveDraftNow(); });
+  setupManifest();
+  route();
+  try {
+    await DB.open();
+    await seedIfFirstRun();
+    await loadAll();
+    state.backup = await DB.getMeta('backup').catch(() => null);
+    if (!state.backup) await saveBackupMeta({ lastExportAt: null, countAtExport: state.recipes.length, since: new Date().toISOString(), snoozeUntil: null });
+    state.ready = true;
+    route();
+    cleanupOrphans().catch(() => {});
+    requestPersist(false);   // ブラウザに「このデータは消さないで」とお願いする
+  } catch (err) {
+    state.ready = true;
+    renderList();
+    $('#fatal-slot').innerHTML = `<p class="fatal" role="alert">⚠ データを読み込めませんでした。${esc(describeError(err))}</p>`;
+  }
+}
+
+init();
+</script>
+</body>
+</html>

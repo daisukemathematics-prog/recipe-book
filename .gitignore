@@ -1,0 +1,6 @@
+# レシピのバックアップ（個人のデータなのでGitHubに上げない）
+recipe-backup*
+*.json
+
+# macOSが自動で作る管理用ファイル
+.DS_Store
