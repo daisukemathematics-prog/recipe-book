@@ -35,6 +35,7 @@
   --caution-bg: #FDF0EF;
   --caution-line: #F3CDC9;
   --star: #C98A16;
+  --scaled: #1F6E8C;   /* 人数・倍率を変えて計算した分量の色（注意書きの赤・カテゴリ色と区別できる青緑） */
   --radius-photo: 12px;
   --maxw: 1080px;
   --gutter: 20px;
@@ -594,6 +595,37 @@ body.cooking .toast-area { bottom: calc(92px + env(safe-area-inset-bottom) + var
 .cook-stats strong { color: var(--text); font-size: 14px; }
 .secondary-actions { margin-top: 10px; }
 
+/* 人数・倍率の切替 */
+.scaler { margin: 2px 0 6px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.scaler-label { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 700; color: var(--sub); }
+.scaler-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+.ratio-seg + .scaler-row { margin-top: 10px; }
+.stepper { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; background: var(--seg-bg); }
+.stepper .icon-btn { background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(47,36,30,.14); }
+.stepper .icon-btn:hover:not(:disabled) { background: #fff; }
+.stepper .icon-btn:disabled { background: transparent; box-shadow: none; }
+.scaler-now { min-width: 72px; padding: 0 8px; text-align: center; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.scaler-row > .scaler-now { min-width: 0; padding: 0; }
+.scaler-now.changed { color: var(--scaled); }
+.scaler-orig { font-size: 12.5px; color: var(--sub); }
+.scaler .link-btn { min-height: 44px; }
+.ratio-seg .seg-btn { padding: 0 13px; font-size: 13px; }
+.scaled { color: var(--scaled); font-weight: 700; }
+.ing[aria-pressed="true"] .scaled { color: inherit; font-weight: inherit; }
+.scale-note { margin: -4px 0 12px; font-size: 12.5px; color: var(--sub); }
+.cook .scale-note { margin: 0 0 14px; font-size: 13.5px; }
+
+/* 編集：人数の切替に使う数 */
+.scale-edit { display: flex; flex-wrap: wrap; gap: 10px; }
+select.input {
+  flex: 1 1 240px; padding-right: 40px; cursor: pointer;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%236E6A68' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center / 16px;
+}
+.scale-amount { display: flex; align-items: center; gap: 8px; }
+.scale-amount input[type="number"] { width: 96px; }
+.scale-amount .unit { font-size: 15px; font-weight: 700; }
+.scale-amount .unit-input { width: 110px; }
+
 /* 編集：下書きの表示 */
 .topbar-h { margin: 0; font-size: 15px; font-weight: 700; }
 .draft-status { margin: 0; font-size: 11px; font-weight: 400; color: var(--sub); min-height: 0; }
@@ -751,7 +783,8 @@ body.cooking .timer-dock { bottom: calc(92px + env(safe-area-inset-bottom)); }
   <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5" stroke="currentColor" stroke-width="1.9" fill="none"/><path d="M12 9.5v4.2l2.6 1.6M9.5 2.8h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="4.5" cy="6.5" r="1.3" fill="currentColor"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor"/><circle cx="4.5" cy="17.5" r="1.3" fill="currentColor"/></symbol>
   <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
-  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.9" fill="none"/><path d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="12" r="6.6" stroke="currentColor" stroke-width="1.9" fill="none"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="i-gear"viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.9" fill="none"/><path d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="12" r="6.6" stroke="currentColor" stroke-width="1.9" fill="none"/></symbol>
   <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 14v5h14v-5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 14v5h14v-5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
   <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.2 22 20.5H2z" fill="currentColor"/><path d="M12 9.5v5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.25" fill="#fff"/></symbol>
@@ -823,8 +856,8 @@ body.cooking .timer-dock { bottom: calc(92px + env(safe-area-inset-bottom)); }
 /* =========================================================
    設定値
    ========================================================= */
-const APP_VERSION = '1.0.0';
-const SCHEMA_VERSION = 2;          // 保存データの形式の版。形式を変えたら上げて MIGRATIONS に移行処理を書く（2：よみがなを追加）
+const APP_VERSION = '1.1.0';
+const SCHEMA_VERSION = 3;          // 保存データの形式の版。形式を変えたら上げて MIGRATIONS に移行処理を書く（2：よみがな、3：人数の切替に使う数）
 const BACKUP_FORMAT = 'my-recipe-book-backup';
 const BACKUP_NUDGE_DAYS = 30;      // 最後の書き出しからこの日数たったら、バックアップをすすめる
 const BACKUP_NUDGE_ADDED = 5;      // 書き出し後にこの品数増えたら、バックアップをすすめる
@@ -1076,7 +1109,124 @@ const SAMPLE_YOMI = {
 const MIGRATIONS = {
   // 版1 → 版2：よみがな欄を追加（手を加えていないサンプルには読みを入れておく）
   1: r => ({ ...r, yomi: r.yomi || (r.sample && SAMPLE_YOMI[r.id]) || '' }),
+  // 版2 → 版3：人数の切替に使う数（分量欄から自動で読み取る）
+  2: r => ({ ...r, scaleBase: { auto: true } }),
 };
+
+/* =========================================================
+   人数・倍率の切替（分量の計算）
+   scaleBase = { auto, kind: 'people' | 'count' | 'ratio', amount, unit }
+     people：「2人分」→ 1〜10人分で切替
+     count ：「12個分」→ 0.5〜2倍（24個分などと表示）
+     ratio ：「15cm型1台」など → 0.5〜2倍
+   auto=true のあいだは、分量欄から読み取った結果を使う
+   ========================================================= */
+const RATIOS = [0.5, 1, 1.5, 2];
+
+/** 分量欄（「2人分」「12個分」「15cm型1台」）から、元になる量を読み取る */
+function parseYield(text) {
+  const t = String(text || '').normalize('NFKC');
+  let m = t.match(/(\d+(?:\.\d+)?)\s*(?:[〜~\-]\s*\d+(?:\.\d+)?\s*)?人\s*(?:分|前)?/);
+  if (m) {
+    const n = Math.round(parseFloat(m[1]));
+    if (n >= 1 && n <= 99) return { kind: 'people', amount: n, unit: '人分' };
+  }
+  m = t.match(/(\d+(?:\.\d+)?)\s*(個|枚|本|切れ|切|杯|食|皿|コ|粒|貫|串)\s*(分)?/);
+  if (m) {
+    const n = parseFloat(m[1]);
+    if (n > 0) return { kind: 'count', amount: n, unit: m[2] + (m[3] || '') };
+  }
+  return { kind: 'ratio', amount: null, unit: '' };
+}
+
+function normalizeScaleBase(sb, yieldText) {
+  if (!sb || typeof sb !== 'object' || sb.auto !== false) return { auto: true, ...parseYield(yieldText) };
+  const amount = Number(sb.amount);
+  if (sb.kind === 'people' && Number.isFinite(amount) && amount >= 1) return { auto: false, kind: 'people', amount: Math.round(amount), unit: '人分' };
+  if (sb.kind === 'count' && Number.isFinite(amount) && amount > 0) return { auto: false, kind: 'count', amount, unit: String(sb.unit || '個分') };
+  return { auto: false, kind: 'ratio', amount: null, unit: '' };
+}
+
+// 分量の中の数字：「1と1/2」「1/2」「200」「1.5」
+const NUM_RE = /(\d+(?:\.\d+)?\s*と\s*\d+\s*\/\s*\d+|\d+\s*\/\s*\d+|\d+(?:\.\d+)?)/g;
+
+function parseNum(tok) {
+  const s = tok.replace(/\s+/g, '');
+  let m = s.match(/^(\d+(?:\.\d+)?)と(\d+)\/(\d+)$/);
+  if (m) return { v: Number(m[1]) + Number(m[2]) / Number(m[3]), den: Number(m[3]) };
+  m = s.match(/^(\d+)\/(\d+)$/);
+  if (m) return { v: Number(m[1]) / Number(m[2]), den: Number(m[2]) };
+  return { v: Number(s), den: 0 };
+}
+
+/** 数字の前後から単位の種類を決める：大さじ・小さじ・カップ / g・ml / 個・枚など */
+function unitKind(before, after) {
+  if (/(大さじ|小さじ|大匙|小匙|カップ)\s*約?\s*$/.test(before) || /^\s*(カップ|cup)/i.test(after)) return 'spoon';
+  if (/^\s*(kg|mg|g|ml|cc|l|リットル|グラム|ミリリットル|キロ)(?![a-z])/i.test(after)) return 'metric';
+  return 'count';
+}
+
+const FRACS = [[0, ''], [1 / 8, '1/8'], [1 / 4, '1/4'], [1 / 3, '1/3'], [1 / 2, '1/2'], [2 / 3, '2/3'], [3 / 4, '3/4'], [1, '']];
+/** 0.75 → "3/4"、1.5 → "1と1/2" */
+function fmtFrac(v) {
+  let whole = Math.floor(v + 1e-9);
+  const frac = v - whole;
+  let best = FRACS[0];
+  for (const f of FRACS) if (Math.abs(f[0] - frac) < Math.abs(best[0] - frac)) best = f;
+  if (best[0] === 1) { whole += 1; best = FRACS[0]; }
+  if (!best[1]) return String(whole);
+  return whole ? `${whole}と${best[1]}` : best[1];
+}
+const fmtDec = v => (Number.isInteger(v) ? String(v) : String(Number(v.toFixed(1))));
+
+/** 料理で使いやすい数に丸める */
+function roundFor(kind, x, den) {
+  if (kind === 'metric') {           // g・ml：1桁目を丸める程度
+    let v = x < 10 ? Math.round(x * 2) / 2 : x < 50 ? Math.round(x) : x < 1000 ? Math.round(x / 5) * 5 : Math.round(x / 10) * 10;
+    if (v <= 0) v = 0.5;
+    return { v, s: fmtDec(v) };
+  }
+  if (kind === 'spoon') {            // 大さじ・小さじ・カップ：1/4単位（元が1/3なら1/3単位）の分数
+    const step = den === 3 ? 1 / 3 : x < 0.25 ? 1 / 8 : 1 / 4;
+    let v = Math.round(x / step) * step;
+    if (v <= 0) v = step;
+    return { v, s: fmtFrac(v) };
+  }
+  if (den === 3 || den === 4) {      // 「1/3本」「1/4株」など、元が分数ならその刻みで
+    const step = 1 / den;
+    let v = Math.round(x / step) * step;
+    if (v <= 0) v = step;
+    return { v, s: fmtFrac(v) };
+  }
+  if (x < 0.5) {                     // とても少ないときは分数
+    let best = 1 / 4;
+    for (const c of [1 / 8, 1 / 4, 1 / 3, 1 / 2]) if (Math.abs(c - x) < Math.abs(best - x)) best = c;
+    return { v: best, s: fmtFrac(best) };
+  }
+  const v = Math.round(x * 2) / 2;   // 個・枚など：0.5単位
+  return { v, s: v === 0.5 ? '1/2' : fmtDec(v) };
+}
+
+/** 分量の文字列の中の数字を factor 倍する。数字がなければ（少々・適量など）そのまま */
+function scaleAmount(text, factor) {
+  const src = String(text || '');
+  if (Math.abs(factor - 1) < 1e-9) return { text: src, changed: false };
+  // 全角の数字・スラッシュ・小数点・波線だけを半角にする（かっこなど、ほかの文字はそのまま）
+  const t = src.replace(/[０-９／．～⁄]/g, c => (c === '⁄' ? '/' : String.fromCharCode(c.charCodeAt(0) - 0xFEE0)));
+  if (!/\d/.test(t)) return { text: src, changed: false };
+  const out = t.replace(NUM_RE, (tok, _g, offset) => {
+    const { v, den } = parseNum(tok);
+    if (!Number.isFinite(v) || v <= 0) return tok;
+    const before = t.slice(Math.max(0, offset - 6), offset);
+    // 「2〜3個」の「2」は、範囲の後ろの単位（個）で判断する
+    const after = t.slice(offset + tok.length).replace(/^\s*[〜~\-]\s*[\d.\/と\s]+/, '').slice(0, 10);
+    const raw = v * factor;
+    const r = roundFor(unitKind(before, after), raw, den);
+    const approx = Math.abs(r.v - raw) > 1e-6 && !/(約|[〜~\-])\s*$/.test(before);
+    return (approx ? '約' : '') + r.s;
+  });
+  return { text: out, changed: true };
+}
 
 /** 欠けている項目を既定値で埋めて、形をそろえる */
 function normalizeRecipe(r) {
@@ -1090,6 +1240,7 @@ function normalizeRecipe(r) {
     coverPhotoId: r.coverPhotoId || null,
     time: String(r.time || ''),
     yield: String(r.yield || ''),
+    scaleBase: normalizeScaleBase(r.scaleBase, r.yield),
     tags: Array.isArray(r.tags) ? r.tags.map(t => String(t).replace(/^[#＃]+/, '').trim()).filter(Boolean) : [],
     ingredients: Array.isArray(r.ingredients) ? r.ingredients.map(i => ({
       name: String(i.name || ''), amount: String(i.amount || ''), group: String(i.group || ''),
@@ -1242,6 +1393,7 @@ const state = {
   favOnly: false,
   sort: loadSort(),           // 'created' | 'updated' | 'name' | 'cooked'
   backup: null,               // { lastExportAt, countAtExport, since, snoozeUntil }
+  scale: { id: null, value: null }, // 今選んでいる人数・倍率（保存しない。詳細→調理モードだけ引き継ぐ）
   listScrollY: 0,
   ready: false,
 };
@@ -1747,6 +1899,7 @@ function renderDetail(id) {
         <div>
           <section aria-labelledby="h-steps">
             <h2 class="sec-title" id="h-steps">作り方</h2>
+            ${scaleNoteHTML(r)}
             ${r.steps.length ? `<ol class="steps">${r.steps.map(stepHTML).join('')}</ol>` : '<p class="hint">手順はまだ登録されていません。</p>'}
           </section>
           ${r.memo.trim() ? `
@@ -1761,21 +1914,116 @@ function renderDetail(id) {
   fillPhotos($('#view-page'), getFullUrl);
 }
 
+/* --- 人数・倍率の切替（詳細画面・調理モード共通） --- */
+function scaleInfo(r) {
+  const b = r.scaleBase;
+  const mine = state.scale.id === r.id && state.scale.value != null;
+  const value = mine ? state.scale.value : (b.kind === 'people' ? b.amount : 1);
+  const factor = b.kind === 'people' ? value / b.amount : value;
+  return { b, value, factor, changed: Math.abs(factor - 1) > 1e-9 };
+}
+
+function scaleLabels(r, info) {
+  const { b, value } = info;
+  if (b.kind === 'people') return { now: `${value}人分`, orig: `${b.amount}人分` };
+  if (b.kind === 'count') return { now: `${fmtDec(Math.round(b.amount * value * 10) / 10)}${b.unit}`, orig: `${fmtDec(b.amount)}${b.unit}` };
+  const orig = r.yield || '元の分量';
+  return { now: info.changed ? `${fmtDec(value)}倍` : orig, orig };
+}
+
+function scalerHTML(r) {
+  const info = scaleInfo(r);
+  const lab = scaleLabels(r, info);
+  const b = info.b;
+  const orig = info.changed
+    ? `<span class="scaler-orig">元は${esc(lab.orig)}</span><button type="button" class="link-btn" data-act="scale-reset">元に戻す</button>`
+    : '';
+  if (b.kind === 'people') {
+    const max = Math.max(10, b.amount);
+    return `<div class="scaler">
+      <span class="scaler-label">何人分作る？</span>
+      <div class="scaler-row">
+        <div class="stepper">
+          <button type="button" class="icon-btn" data-act="scale-dec" aria-label="1人分減らす" ${info.value <= 1 ? 'disabled' : ''}>${icon('minus')}</button>
+          <output class="scaler-now ${info.changed ? 'changed' : ''}" aria-live="polite">${esc(lab.now)}</output>
+          <button type="button" class="icon-btn" data-act="scale-inc" aria-label="1人分増やす" ${info.value >= max ? 'disabled' : ''}>${icon('plus')}</button>
+        </div>
+        ${orig}
+      </div>
+    </div>`;
+  }
+  return `<div class="scaler">
+    <span class="scaler-label">${b.kind === 'count' ? '作る量' : '作る量（倍率）'}</span>
+    <div class="segment ratio-seg" role="group" aria-label="倍率">
+      ${RATIOS.map(x => `<button type="button" class="seg-btn" data-act="scale-ratio" data-ratio="${x}" aria-pressed="${Math.abs(info.value - x) < 1e-9}">${fmtDec(x)}倍</button>`).join('')}
+    </div>
+    <div class="scaler-row">
+      <output class="scaler-now ${info.changed ? 'changed' : ''}" aria-live="polite">${esc(lab.now)}</output>
+      ${orig}
+    </div>
+  </div>`;
+}
+
+function amountHTML(text, factor) {
+  const s = scaleAmount(text, factor);
+  if (!s.changed) return esc(text);
+  return `<span class="scaled">${esc(s.text)}</span><span class="vh">（元は${esc(text)}）</span>`;
+}
+
+function scaleNoteText(r, info) {
+  if (r.scaleBase.kind === 'ratio') return `※ 手順中の分量は元の分量${r.yield ? `（${r.yield}）` : ''}です`;
+  return `※ 手順中の分量は元の${scaleLabels(r, info).orig}です`;
+}
+function scaleNoteHTML(r) {
+  const info = scaleInfo(r);
+  return `<p class="scale-note" data-scale-note ${info.changed ? '' : 'hidden'}>${esc(scaleNoteText(r, info))}</p>`;
+}
+
+/** 人数・倍率を変えたとき：切替・分量・手順の注記を、その場で書き換える（材料のチェックは残す） */
+function changeScale(r, btn) {
+  const act = btn.dataset.act;
+  const b = r.scaleBase;
+  const info = scaleInfo(r);
+  let v = info.value;
+  if (act === 'scale-dec') v = Math.max(1, v - 1);
+  else if (act === 'scale-inc') v = Math.min(Math.max(10, b.amount), v + 1);
+  else if (act === 'scale-reset') v = b.kind === 'people' ? b.amount : 1;
+  else v = Number(btn.dataset.ratio) || 1;
+  state.scale = { id: r.id, value: v };
+
+  const box = btn.closest('[data-scaler-box]');
+  const now = scaleInfo(r);
+  $$('[data-scaler-box]').forEach(el => { el.innerHTML = scalerHTML(r); });
+  $$('.ing[data-idx]').forEach(el => {
+    const it = r.ingredients[Number(el.dataset.idx)];
+    if (it) el.querySelector('.ing-amount').innerHTML = amountHTML(it.amount, now.factor);
+  });
+  $$('[data-scale-note]').forEach(el => { el.hidden = !now.changed; el.textContent = scaleNoteText(r, now); });
+  // 押したボタンに焦点を戻す（使えなくなっていたら、ほかのボタンへ）
+  if (box) {
+    const sel = act === 'scale-ratio' ? `[data-ratio="${btn.dataset.ratio}"]` : act === 'scale-reset' ? '[data-act="scale-inc"], [data-ratio="1"]' : `[data-act="${act}"]`;
+    let f = $(sel, box);
+    if (!f || f.disabled) f = $('[data-act^="scale-"]:not(:disabled)', box);
+    if (f) f.focus();
+  }
+}
+
 function ingredientsHTML(r) {
   if (!r.ingredients.length) return '<p class="hint">材料はまだ登録されていません。</p>';
+  const factor = scaleInfo(r).factor;
   // グループなし → グループあり（出てきた順）にまとめる
   const groups = new Map([['', []]]);
-  r.ingredients.forEach(it => {
+  r.ingredients.forEach((it, idx) => {
     const g = it.group.trim();
     if (!groups.has(g)) groups.set(g, []);
-    groups.get(g).push(it);
+    groups.get(g).push({ it, idx });
   });
-  const row = it => `<li><button type="button" class="ing" data-act="ing" aria-pressed="false">
+  const row = ({ it, idx }) => `<li><button type="button" class="ing" data-act="ing" data-idx="${idx}" aria-pressed="false">
       <span class="ing-check">${icon('check')}</span>
       <span class="ing-name">${esc(it.name)}</span>
-      <span class="ing-amount">${esc(it.amount)}</span>
+      <span class="ing-amount">${amountHTML(it.amount, factor)}</span>
     </button></li>`;
-  let html = '';
+  let html = `<div data-scaler-box>${scalerHTML(r)}</div>`;
   for (const [g, items] of groups) {
     if (!items.length) continue;
     if (g) html += `<h3 class="ing-group">${esc(g)}</h3>`;
@@ -2103,6 +2351,7 @@ function renderEditor() {
             <input class="input" id="f-yield" data-field="yield" value="${esc(d.yield)}" placeholder="例：2人分" autocomplete="off">
           </div>
         </div>
+        <div class="field" id="ed-scale"></div>
         <div class="field">
           <label class="label" for="tag-input">タグ <span class="opt">Enterまたは「追加」でタグになります</span></label>
           <div class="tag-edit-chips" id="ed-tag-chips"></div>
@@ -2140,6 +2389,7 @@ function renderEditor() {
       </div>
     </main>`;
   renderCover();
+  renderScaleEditor();
   renderTagEditor();
   renderIngredientRows();
   renderStepRows();
@@ -2215,6 +2465,49 @@ function rerenderPhotoHolder(holder) {
   if (!box) return;
   box.innerHTML = photoSlotHTML(holder, 'step', i);
   fillPhotos(box, editorPhotoUrl);
+}
+
+/* --- 人数の切替に使う数 --- */
+function scaleHintHTML(b) {
+  const what = b.kind === 'people' ? `${b.amount ?? '?'}人分を元に、1〜10人分で計算します`
+    : b.kind === 'count' ? `${b.amount ?? '?'}${esc(b.unit)}を元に、0.5〜2倍で計算します`
+    : '「分量」の量を1倍として、0.5〜2倍で計算します';
+  return b.auto
+    ? `分量欄から自動で読み取りました：${what}${b.kind === 'ratio' ? '（人数や個数を読み取れなかったため）' : ''}。違う場合はここで直せます。`
+    : `手動で設定しています：${what}。<button type="button" class="link-btn" data-act="scale-auto">分量欄から読み取り直す</button>`;
+}
+
+function renderScaleEditor() {
+  const box = $('#ed-scale');
+  if (!box) return;
+  const b = ed.draft.scaleBase;
+  const opt = (v, label) => `<option value="${v}" ${b.kind === v ? 'selected' : ''}>${label}</option>`;
+  box.innerHTML = `
+    <label class="label" for="f-scale-kind">人数の切替に使う数 <span class="opt">詳細画面・調理モードで分量を計算します</span></label>
+    <div class="scale-edit">
+      <select class="input" id="f-scale-kind" data-scale="kind">
+        ${opt('people', '人数で切り替える（1〜10人分）')}
+        ${opt('count', '個数で切り替える（0.5〜2倍）')}
+        ${opt('ratio', '倍率で切り替える（0.5〜2倍）')}
+      </select>
+      ${b.kind === 'ratio' ? '' : `
+      <div class="scale-amount">
+        <input class="input" id="f-scale-amount" type="number" inputmode="decimal" min="${b.kind === 'people' ? 1 : 0}" max="${b.kind === 'people' ? 99 : ''}" step="${b.kind === 'people' ? 1 : 'any'}"
+          data-scale="amount" value="${b.amount ?? ''}" aria-label="${b.kind === 'people' ? '元の人数' : '元の個数'}" aria-describedby="scale-error">
+        ${b.kind === 'people' ? '<span class="unit">人分</span>'
+          : `<input class="input unit-input" data-scale="unit" value="${esc(b.unit)}" placeholder="個分" aria-label="単位（例：個分・枚）">`}
+      </div>`}
+    </div>
+    <p class="field-hint" id="scale-hint">${scaleHintHTML(b)}</p>
+    <p class="field-error" id="scale-error" hidden>${icon('warn')}<span></span></p>`;
+}
+
+/** 保存前の確認。問題があればメッセージを返す */
+function scaleBaseError(b) {
+  if (b.kind === 'people' && !(Number.isInteger(b.amount) && b.amount >= 1 && b.amount <= 99)) return '元の人数は 1〜99 の整数で入力してください';
+  if (b.kind === 'count' && !(b.amount > 0 && b.amount <= 9999)) return '元の個数は 0 より大きい数で入力してください';
+  if (b.kind === 'count' && !String(b.unit || '').trim()) return '単位（例：個分）を入力してください';
+  return '';
 }
 
 /* --- タグ --- */
@@ -2332,6 +2625,18 @@ async function saveEditor() {
     toast('料理名を入力してください', 'error');
     return;
   }
+  const scaleErr = scaleBaseError(d.scaleBase);
+  if (scaleErr) {
+    const box = $('#scale-error');
+    box.querySelector('span').textContent = scaleErr;
+    box.hidden = false;
+    const input = $('#f-scale-amount') || $('#f-scale-kind');
+    input.setAttribute('aria-invalid', 'true');
+    input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    input.focus({ preventScroll: true });
+    toast(scaleErr, 'error');
+    return;
+  }
   const myEd = ed;
   ed.saving = true;
   clearTimeout(ed.draftTimer);
@@ -2411,6 +2716,13 @@ function setupPageEvents() {
     const act = b.dataset.act;
     const i = Number(b.dataset.i);
 
+    // --- 人数・倍率の切替（詳細画面・調理モードの材料シート） ---
+    if (act === 'scale-dec' || act === 'scale-inc' || act === 'scale-reset' || act === 'scale-ratio') {
+      const r = findRecipe(cook ? cook.id : currentRoute.id);
+      if (r) changeScale(r, b);
+      return;
+    }
+
     // --- 調理モード ---
     if (act === 'cook-close') return goBack('#/recipe/' + encodeURIComponent(cook ? cook.id : currentRoute.id));
     if (act === 'cook-prev') return cookGo(-1);
@@ -2468,6 +2780,11 @@ function setupPageEvents() {
         return;
       }
       case 'tag-suggest': addTags(b.dataset.tag); $('#tag-input').focus(); return;
+      case 'scale-auto':
+        d.scaleBase = { auto: true, ...parseYield(d.yield) };
+        renderScaleEditor();
+        $('#f-scale-kind').focus();
+        return;
       case 'tag-del': d.tags.splice(i, 1); renderTagEditor(); $('#tag-input').focus(); return;
 
       case 'ing-add':
@@ -2514,6 +2831,25 @@ function setupPageEvents() {
     if (el.dataset.field) {
       d[el.dataset.field] = el.value;
       if (el.dataset.field === 'title' && el.value.trim()) showTitleError(false);
+      // 分量欄を書きかえたら、自動読み取り中なら人数の切替も追従
+      if (el.dataset.field === 'yield' && d.scaleBase.auto) {
+        d.scaleBase = { auto: true, ...parseYield(el.value) };
+        renderScaleEditor();
+      }
+    } else if (el.dataset.scale) {
+      if (el.dataset.scale !== 'kind') {     // 種類の変更は change で扱う
+        const b = d.scaleBase;
+        b.auto = false;
+        if (el.dataset.scale === 'amount') {
+          const v = parseFloat(String(el.value).normalize('NFKC'));
+          b.amount = Number.isFinite(v) ? v : null;
+        } else {
+          b.unit = el.value;
+        }
+        $('#scale-hint').innerHTML = scaleHintHTML(b);
+        $('#scale-error').hidden = true;
+        el.removeAttribute('aria-invalid');
+      }
     } else if (el.dataset.ing !== undefined) {
       d.ingredients[Number(el.dataset.ing)][el.dataset.key] = el.value;
     } else if (el.dataset.step !== undefined) {
@@ -2534,6 +2870,18 @@ function setupPageEvents() {
       $('#editor').classList.toggle('dish', el.value === 'dish');
     } else if (el.dataset.ing !== undefined && el.dataset.key === 'group') {
       updateGroupList();
+    } else if (el.dataset.scale === 'kind') {
+      // 種類を変えたら、分量欄の読み取り結果や前の値から、よさそうな数を入れておく
+      const d = ed.draft, prev = d.scaleBase, guess = parseYield(d.yield), kind = el.value;
+      const nb = { auto: false, kind, amount: null, unit: '' };
+      if (kind === 'people') { nb.amount = guess.kind === 'people' ? guess.amount : (prev.kind === 'people' && prev.amount) || 2; nb.unit = '人分'; }
+      if (kind === 'count') {
+        nb.amount = guess.kind === 'count' ? guess.amount : (prev.kind === 'count' && prev.amount) || 1;
+        nb.unit = guess.kind === 'count' ? guess.unit : (prev.kind === 'count' && prev.unit) || '個分';
+      }
+      d.scaleBase = nb;
+      renderScaleEditor();
+      $('#f-scale-kind').focus();
     }
     scheduleDraftSave();
   });
@@ -2679,6 +3027,7 @@ function renderCookStep() {
         <span class="step-num" aria-hidden="true">${i + 1}</span>
         <span class="cook-of">ステップ ${i + 1} / ${n}</span>
       </div>
+      ${scaleNoteHTML(r)}
       <p class="cook-text">${esc(s.text)}</p>
       ${s.caution ? `<div class="caution" role="note">${icon('warn')}<p><span class="vh">注意：</span>${esc(s.caution)}</p></div>` : ''}
       ${durs.length ? `<div class="timer-btns">${durs.map(d =>
@@ -3294,6 +3643,12 @@ function route() {
   endCook();
   if ($('#dialog').open) $('#dialog').close();
   const token = ++routeToken;
+  // 人数・倍率：詳細画面⇄調理モード（同じレシピ）のあいだだけ引き継ぐ。開き直したら元に戻す
+  const prevRoute = currentRoute;
+  const fromCookSame = prevRoute && prevRoute.name === 'cook' && prevRoute.id === next.id;
+  if ((next.name === 'recipe' && !fromCookSame) || (next.name === 'cook' && state.scale.id !== next.id)) {
+    state.scale = { id: null, value: null };
+  }
   currentRoute = next;
 
   const listView = $('#view-list');
